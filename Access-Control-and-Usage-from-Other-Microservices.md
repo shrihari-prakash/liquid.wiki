@@ -4,7 +4,7 @@ Liquid uses a list of permission names (also known as scope) to determine if a u
 
 [Here's a list of all scopes present in Liquid by default.](https://github.com/shrihari-prakash/liquid/blob/main/src/service/scope-manager/scopes.json)
 
-When you first setup liquid, you can assign scopes to other users by using the `/user/admin-api/access` end point. Here's a sample request to the endpoint which assigns a user access to some admin APIs:
+When you first setup liquid, you can assign scopes to other users by using the `/user/admin-api/access` endpoint. You need to be a super_admin or you need to have access to the scope `user.admin.access.write` to use this API. Here's a sample request to the endpoint which assigns a user access to some admin APIs:
 
 Request:
 
