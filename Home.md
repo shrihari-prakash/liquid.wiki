@@ -15,9 +15,9 @@ Secondly, you need a SendGrid account, because this is how Liquid sends emails t
 ## The basics
 
 There are a few configuration files required for liquid to function:
-1. `app-config.json`: The frontend configuration file. This controls everything that the user sees in pages like login, signup, etc. Heavily used for cosmetic changes, but also controls enabling and disabling certain features shown in forms.
-2. `.env`: The backend configuration file. This is the file where all your important liquid configurations and secrets are stored. Like MongoDB URL, Redis credentials, what features to enable in the system, etc.
-3. `scope-extensions.json`: The scopes file (Optional). OAuth systems usually determine if a user is allowed to access an API by checking if they have access to the scope associated with the API. More about this later.
+1. **app-config.json**: The frontend configuration file. This controls everything that the user sees in pages like login, signup, etc. Heavily used for cosmetic changes, but also controls enabling and disabling certain features shown in forms.
+2. **.env**: The backend configuration file. This is the file where all your important liquid configurations and secrets are stored. Like MongoDB URL, Redis credentials, what features to enable in the system, etc.
+3. **scope-extensions.json**: The scopes file (Optional). OAuth systems usually determine if a user is allowed to access an API by checking if they have access to the scope associated with the API. More about this later.
 
 ## Editing Liquid configurations
 
@@ -26,12 +26,18 @@ Although there is a web app to edit your Liquid configurations, when you want to
 ### Backend
 
 All the available configurations are listed in this file: https://github.com/shrihari-prakash/liquid/blob/main/src/service/configuration/options.json
+
 When you want to set an option, just copy the `envName` field of the option you are trying to set and add it to your .env file.
 
 Here's a sample `.env` file for the most minimal setup of Liquid:
 
 ```env
 MONGO_DB_CONNECTION_STRING=mongodb://localhost:27017/liquid
+REDIS_PORT=6379
+REDIS_HOST=127.0.0.1
+REDIS_DB=0
+# REDIS_USERNAME=default
+# REDIS_PASSWORD=password
 SYSTEM_APP_NAME=My App
 SYSTEM_STATIC_APP_CONFIG_ABSOLUTE_PATH=/environment/app-config.json
 USER_ACCOUNT_CREATION_REQUIRE_EMAIL_VERIFICATION=false
@@ -40,6 +46,7 @@ USER_ACCOUNT_CREATION_REQUIRE_EMAIL_VERIFICATION=false
 ### Frontend
 
 All the available configurations are listed in this file: https://github.com/shrihari-prakash/liquid/blob/main/src/public/configuration/options.json
+
 When you want to set an option, you would copy the `name` field of the option and set it in app-config.json.
 
 Here's a sample `app-config.json` file:
