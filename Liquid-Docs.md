@@ -90,7 +90,7 @@ Now that we have our configuration files ready, let's boot up liquid with those 
 
 1. To create an account, visit `/signup` and fill the details.
 2. Click on Create Account.
-3. If you have email verifications enabled, a code is sent to your email. Enter this code on the verification page. If you have verifications disabled, you are redirected to login page.
+3. If you have email verifications enabled, a code is sent to your email. Enter this code on the verification page. If you have verifications disabled, you are redirected to the login page.
 
 Liquid needs a super admin for the system that can provide access to all other users in the system. Once you signup for an account, you would need to make yourself super admin by editing the database entry for your account. Run the following commands in your MongoDB instance:
 
