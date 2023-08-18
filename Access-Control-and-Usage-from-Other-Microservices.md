@@ -37,7 +37,7 @@ Here's a sample `scope-extensions.json` file:
 [
   {
     "name": "sub-scope",
-    "description": "A scope that directly comes under *",
+    "description": "A scope that directly gets attached under *",
     "parent": "*"
   },
   {
