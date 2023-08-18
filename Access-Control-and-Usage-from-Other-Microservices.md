@@ -33,7 +33,7 @@ You may have the need for introducing additional scopes to the service. For inst
 
 Here's a sample `scope-extensions.json` file:
 
-```
+```json
 {
   "name": "sub-scope",
   "description": "A scope that directly comes under *",
