@@ -26,3 +26,46 @@ Body:
 The above request provides an user permissions to edit other user's profile info, ban other users in the system and create OAuth clients that can access client APIs. `targetType` can be either `user` or `client` which means it is also possible to assign scopes to OAuth clients.
 
 You can remove permissions by sending `status` attribute as false.
+
+## Extending the Scope list
+
+You may have the need for introducing additional scopes to the service. For instance, you might want to introduce a scope called `user.delegated.chat.read` which controls if users can read a chat in your chat microservice. In such cases, additional scopes can be passed to Liquid by using a JSON file that contains the metadata about the scopes.
+
+Here's a sample `scope-extensions.json` file:
+
+```
+{
+  "name": "sub-scope",
+  "description": "A scope that directly comes under *",
+  "parent": "*"
+},
+{
+  "name": "user.delegated.chat.all",
+  "description": "View and manage your chats.",
+  "parent": "user.delegated.all"
+},
+{
+  "name": "user.delegated.chat.read",
+  "description": "View your chat history.",
+  "parent": "user.delegated.chat.all"
+},
+{
+  "name": "user.delegated.chat.write",
+  "description": "Manage your chat history.",
+  "parent": "user.delegated.chat.all"
+}
+```
+
+The `parent` field specifies the heirarchy of permissions.
+
+Once this file is ready, you can extend the Liquid scopes by providing the path to this file in the option `system.scope-extension-file-path`. Note that scope tree is printed by Liquid when you run the service. Check the logs to see if the extended hierarchy is correct.
+
+## Connecting to liquid from other microservices
+
+If your microservices are running on Node.js, you can authenticate your routes by using the [Liquid Node Connector](https://www.npmjs.com/package/liquid-node-connector) package. When you authenticate an user by using `liquidConnector.authenticate(token);`, Liquid returns some important information about the token and the user associated with it.
+
+From this output, you can verify the scope of the token by using the `result.scope` field. It tells you the scopes that the token was authorized for and you can choose to disallow the API call if the scope doesn't include what is required for the API call.
+
+You can get the user associated with the token by inspecting the `result.user` field.
+
+Under the hook, the Liquid Node Connector (LNC) uses the API endpoint `/oauth/introspect` by sending the token in `token` field of the request body to get this information. If your microservice is not running on node, you can use this API to authenticate users from your microservice.
