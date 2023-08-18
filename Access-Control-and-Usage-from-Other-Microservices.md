@@ -1,10 +1,10 @@
 ## Introduction to scope based access control
 
-Liquid uses a list of permission names (also known as scope) to determine if a user is authorized to access a specific API / resource. There are a set of default permissions to users at the time of account creation. By default, the scope assigned is `user.delegated.all`, but it can be changed by setting the option `user.account-creation.default-scope` to a comma separated list of scopes you would like to be assigned for a user at the account creation phase. `user.delegated.all` means the user has access to all user level APIs like follow, unfollow, block, unblock and profile edit, but no access to admin level APIs.
+Liquid uses a list of permission names (also known as scopes) to determine if a user is authorized to access a specific API / resource. There are a set of default permissions to users at the time of account creation. By default, the scope assigned is `user.delegated.all`, but it can be changed by setting the option `user.account-creation.default-scope` to a comma separated list of scopes you would like to be assigned for a user at the account creation phase. `user.delegated.all` means the user has access to all user level APIs like follow, unfollow, block, unblock and profile edit, but no access to admin level APIs.
 
-[Here's a list of all scopes present in Liquid by default.](https://github.com/shrihari-prakash/liquid/blob/main/src/service/scope-manager/scopes.json)
+[See list of all scopes available in Liquid](https://github.com/shrihari-prakash/liquid/blob/main/src/service/scope-manager/scopes.json)
 
-When you first setup liquid, you can assign scopes to other users by using the `/user/admin-api/access` endpoint. You need to be a super_admin or you need to have access to the scope `user.admin.access.write` to use this API. Here's a sample request to the endpoint which assigns a user access to some admin APIs:
+You can assign additional scopes to users than the ones assigned at the time of account creation by using the `/user/admin-api/access` endpoint. You either need to be a super_admin or you need to have access to the scope `user.admin.access.write` to use this API. Here's a sample request to the endpoint which assigns a user access to some admin APIs:
 
 Request:
 
@@ -24,6 +24,8 @@ Body:
 ```
 
 The above request provides an user permissions to edit other user's profile info, ban other users in the system and create OAuth clients that can access client APIs. `targetType` can be either `user` or `client` which means it is also possible to assign scopes to OAuth clients.
+
+As a general best practice, it is preferrable to assign permissions to users starting with the least privilege and then move up to generic permissions if they need more. Assigning scopes like `*` and `user.admin.all` can give users more permissions than they actually require.
 
 You can remove permissions by sending `status` attribute as false.
 
