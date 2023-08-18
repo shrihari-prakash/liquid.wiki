@@ -100,10 +100,13 @@ use liquid
 db.users.updateOne( { username: "your_username" },
 {
   $set: {
-    role: "super_admin"
+    role: "super_admin",
+    scope: ["*"]
   }
 })
 ```
+
+This would give you full access to the system. Note that this update should be done before you login. 
 
 ### Login
 
