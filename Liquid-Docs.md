@@ -46,7 +46,7 @@ Here's a sample `app-config.json` file:
 ```json
 {
   "oauth.client-id": "application_client",
-  "oauth.redirect-uri": "{{your-oauth-redirect-uri}}",
+  "oauth.redirect-uri": "{{your-default-oauth-redirect-uri}}",
   "content.app-name": "My App",
   "content.app-tagline": "My App Tagline."
   "user.account-creation.require-email-verification": false,
@@ -77,11 +77,17 @@ Now that we have our configuration files ready, let's boot up liquid with those 
 }
 ```
 
-3. Edit properties `oauth.client-id` and `oauth.redirect-uri` in your `app-config.json` to values from the document you just inserted into clients collection. Feel free to explore other options related to UI customizations.
+3. Update properties `oauth.client-id` and `oauth.redirect-uri` in your `app-config.json` to values from the document you just inserted into `clients` collection. Feel free to explore other options related to UI customizations.
 4. Have your backend configurations ready in the file **`.env`** (preferably put it on the same folder as your app-config.json).
 5. Now open terminal in the folder that contains your `app-config.json` and `.env`.
-6. If you are on Windows, run `docker run -p 2000:2000 -v "%cd%":/environment --env-file .env --name liquid -itd shrihariprakash/liquid:latest`.
-7. If you are on Linux, run `docker run -p 2000:2000 -v "$(pwd)":/environment --env-file .env --name liquid -itd shrihariprakash/liquid:latest`.
+6. If you are on Windows, run:
+```bash
+docker run -p 2000:2000 -v "%cd%":/environment --env-file .env --name liquid -itd shrihariprakash/liquid:latest
+````
+7. If you are on Linux, run
+```bash
+docker run -p 2000:2000 -v "$(pwd)":/environment --env-file .env --name liquid -itd shrihariprakash/liquid:latest
+```
 8. All done ✨, navigating to `host-machine:2000` should render login page. All the APIs are ready to be called from your other services. If the rest of your project is running on Node, you can use the [Liquid Node Connector](https://www.npmjs.com/package/liquid-node-connector) to authenticate users connecting to your service and also to get client tokens to interact with Liquid client APIs. [Click here for Swagger](https://shrihari-prakash.github.io/liquid-docs). Also see Sign Up and Login section in the bottom of this document to find how to handle redirects from your app for authentication.
 
 ## First time setup
@@ -90,9 +96,9 @@ Now that we have our configuration files ready, let's boot up liquid with those 
 
 1. To create an account, visit `/signup` and fill the details.
 2. Click on Create Account.
-3. If you have email verifications enabled, a code is sent to your email. Enter this code on the verification page. If you have verifications disabled, you are redirected to the login page.
+3. If you have email verifications enabled, a code is sent to your email. Enter this code on the verification page. If you have verifications disabled, you are redirected to the login page. Do not login yet.
 
-Liquid needs a super admin for the system that can provide access to all other users in the system. Once you signup for an account, you would need to make yourself super admin by editing the database entry for your account. Run the following commands in your MongoDB instance:
+Liquid needs a super admin for the system that can provide access to all other users in the system. Once you signup for an account, you would need to make yourself super admin by editing the database entry for your account. This is the last time you will touch the database manually. Run the following commands in your MongoDB instance:
 
 ```bash
 use liquid
@@ -106,7 +112,7 @@ db.users.updateOne( { username: "your_username" },
 })
 ```
 
-This would give you full access to the system. Note that this update should be done before you login. 
+This would give you full access to the system.
 
 ### Login
 
