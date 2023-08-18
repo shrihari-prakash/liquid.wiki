@@ -68,7 +68,13 @@ Once this file is ready, you can extend the Liquid scopes by providing the path 
 
 If the microservices that need to use Liquid as an auth service are running on Node.js, you can authenticate your routes by using the [Liquid Node Connector](https://www.npmjs.com/package/liquid-node-connector) package.
 
-When you authenticate a user by using `liquidConnector.authenticate(token);`, Liquid returns some important information about the token and the user associated with it. You can verify the scope of the token by using the `result.scope` field of the `authenticate` result. You can choose to disallow the API call if the scope field doesn't include what is required for the API call. The scope field tells you only the scopes that were authorized for the token. It is not an exhaustive list of all sub scopes. It is your responsibility to determine if a user has permissions to the requested scope by iterating to the parent scope if the scope field does not contain the permission you expect. For instance, a user might have permissions for `user.delegated.chat.all`, it is up to you to assume in your chat write API that the user also has permissions to `user.delegated.chat.write`.
+When you authenticate a user by using `liquidConnector.authenticate(token);`, Liquid returns some important information about the token and the user associated with it.
+
+You can verify the scope of the token by using the `result.scope` field of the `authenticate` result. You can choose to disallow the API call if the scope field doesn't include what is required for the API call. 
+
+The scope field tells you only the list of scopes that were authorized for the token. It is not an exhaustive list of all sub scopes. It is your responsibility to determine if a user has permissions to the requested scope by iterating to the parent scope if the scope field does not contain the permission you expect.
+
+For instance, a user might have permissions for `user.delegated.chat.all`, it is up to you to assume in your chat write API that the user also has permissions to `user.delegated.chat.write`.
 
 Here's a sample implementation in JavaScript to check if a scope is allowed in the list of scopes:
 
