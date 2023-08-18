@@ -21,7 +21,7 @@ There are a few configuration files required for liquid to function:
 
 ## Editing Liquid configurations
 
-Although there is a web app to edit your Liquid configurations, when you want to have fine grain control over your options, manually editing the configuration is your best bet. 
+Although there is a [web app](https://liquid-om.netlify.app/) to edit your Liquid configurations, when you want to have fine grain control over your options, manually editing the configuration is your best bet. 
 
 ### Backend
 
