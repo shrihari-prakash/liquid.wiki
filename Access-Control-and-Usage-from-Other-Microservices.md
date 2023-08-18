@@ -34,26 +34,28 @@ You may have the need for introducing additional scopes to the service. For inst
 Here's a sample `scope-extensions.json` file:
 
 ```json
-{
-  "name": "sub-scope",
-  "description": "A scope that directly comes under *",
-  "parent": "*"
-},
-{
-  "name": "user.delegated.chat.all",
-  "description": "View and manage your chats.",
-  "parent": "user.delegated.all"
-},
-{
-  "name": "user.delegated.chat.read",
-  "description": "View your chat history.",
-  "parent": "user.delegated.chat.all"
-},
-{
-  "name": "user.delegated.chat.write",
-  "description": "Manage your chat history.",
-  "parent": "user.delegated.chat.all"
-}
+[
+  {
+    "name": "sub-scope",
+    "description": "A scope that directly comes under *",
+    "parent": "*"
+  },
+  {
+    "name": "user.delegated.chat.all",
+    "description": "View and manage your chats.",
+    "parent": "user.delegated.all"
+  },
+  {
+    "name": "user.delegated.chat.read",
+    "description": "View your chat history.",
+    "parent": "user.delegated.chat.all"
+  },
+  {
+    "name": "user.delegated.chat.write",
+    "description": "Manage your chat history.",
+    "parent": "user.delegated.chat.all"
+  }
+]
 ```
 
 The `parent` field specifies the heirarchy of permissions.
