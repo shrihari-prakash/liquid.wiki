@@ -8,6 +8,9 @@ To make Liquid production ready, there are a few recommended configurations to b
 4. Set `privilege.can-use-cache` to true.
 5. Set options `redis.port`, `redis.host`, `redis.username`, `redis.password`, and `redis.db`.
 6. Configure the MongoDB URL by setting `mongo-db.connection-string`.
+7. Update `cookie-session-secret` to a random string. You can use [this tool](https://www.uuidgenerator.net/guid) to generate one.
+8. Set `system.reverse-proxy-mode` to true if you intend to use a reverse proxy like Nginx.
+9. Set `environment` to production.
 
 ## Important frontend configurations to update
 
