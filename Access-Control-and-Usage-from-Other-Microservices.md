@@ -18,8 +18,11 @@ Body:
 {
   "targets": ["list", "of", "user", "ids"],
   "targetType": "user",
-  "scope": ["user.admin.profile.all", "user.admin.profile.ban.write", "user.admin.client.write"]
+  "scope": ["user.admin.profile.all", "user.admin.profile.ban.write", "user.admin.client.write"],
+  "status": true
 }
 ```
 
 The above request provides an user permissions to edit other user's profile info, ban other users in the system and create OAuth clients that can access client APIs. `targetType` can be either `user` or `client` which means it is also possible to assign scopes to OAuth clients.
+
+You can remove permissions by sending `status` attribute as false.
