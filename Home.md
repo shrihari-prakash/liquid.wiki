@@ -2,15 +2,15 @@ Liquid is a Docker-based open-source authentication server that supercharges you
 
 ![](https://github.com/shrihari-prakash/liquid/raw/main/images/liquid-banner.png)
 
-Think of Liquid like integrating a preexisting authentication and user management server with your own codebase. You just boot up Liquid in a docker container with a few configuration files and it is all good to go.
+Think of Liquid like integrating a readymade authentication and user management server with your own codebase. You just boot up Liquid in a docker container with a few configuration files and it is all good to go.
 
 ## Before you start
 
-There are a few dependencies for Liquid to run smoothly.
+There are a few dependencies for Liquid to run as intented.
 
-First of all, you need MongoDB and Redis instances running. Redis is not absolutely required, but it is highly recommended that you have it. You can disable Redis by disabling the option `privilege.can-use-cache`. 
+First of all, you need MongoDB and Redis instances running. Redis is not absolutely required, but it is highly recommended that you have it. You can disable Redis by disabling the option `privilege.can-use-cache`, but again, it is not recommended. 
 
-Secondly, you need a SendGrid account, because this is how Liquid sends emails to verify user accounts and reset account passwords. If you do not have a SendGrid account rightaway, you can disable SendGrid usage by disabling the following options: `user.account-creation.require-email-verification` (backend & frontend), `privilege.can-reset-password` (frontend). As you might have noticed, this will bypass email verifications when users are signing up and will also disable the forgot password button. Disabling these can be useful for development purposes.
+Secondly, you need a SendGrid account, because this is how Liquid sends emails to verify user accounts and reset account passwords. If you do not have a SendGrid account right away, you can disable SendGrid usage by disabling the following options: `user.account-creation.require-email-verification` (backend & frontend), `privilege.can-reset-password` (frontend). As you might have noticed, this will bypass email verifications when users are signing up and will also disable the forgot password button. Disabling these can be useful for development purposes.
 
 ## The basics
 
@@ -25,7 +25,7 @@ Although there is a [web app](https://liquid-om.netlify.app/) to edit your Liqui
 
 ### Backend
 
-All the available configurations are listed in this file: https://github.com/shrihari-prakash/liquid/blob/main/src/service/configuration/options.json
+All the available options are listed in [this file](https://github.com/shrihari-prakash/liquid/blob/main/src/service/configuration/options.json).
 
 When you want to set an option, just copy the `envName` field of the option you are trying to set and add it to your .env file.
 
@@ -45,7 +45,7 @@ USER_ACCOUNT_CREATION_REQUIRE_EMAIL_VERIFICATION=false
 
 ### Frontend
 
-All the available configurations are listed in this file: https://github.com/shrihari-prakash/liquid/blob/main/src/public/configuration/options.json
+All the available options are listed in [this file](https://github.com/shrihari-prakash/liquid/blob/main/src/public/configuration/options.json).
 
 When you want to set an option, you would copy the `name` field of the option and set it in app-config.json.
 
@@ -63,7 +63,7 @@ Here's a sample `app-config.json` file:
 
 ## Installation
 
-Now that we have our configuration files ready, let's boot up liquid with those configurations.
+Now that we have our configuration files ready, let's boot up liquid with them.
 
 1. Pull the docker image by using command `docker pull shrihariprakash/liquid`.
 2. Create a collection in your database named `clients` and insert the following document into the collection (Make sure you edit the frontend URIs and secret in the document below):
@@ -98,6 +98,9 @@ docker run -p 2000:2000 -v "$(pwd)":/environment --env-file .env --name liquid -
 8. All done ✨, navigating to `host-machine:2000` should render login page. All the APIs are ready to be called from your other services. If the rest of your project is running on Node, you can use the [Liquid Node Connector](https://www.npmjs.com/package/liquid-node-connector) to authenticate users connecting to your service and also to get client tokens to interact with Liquid client APIs. [Click here for Swagger](https://shrihari-prakash.github.io/liquid-docs). Also see Sign Up and Login section in the bottom of this document to find how to handle redirects from your app for authentication.
 
 ## First time setup
+
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
 
 ### Sign Up
 
