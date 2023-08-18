@@ -1,3 +1,5 @@
+## Important backend configurations to update
+
 To make Liquid production ready, there are a few recommended configurations to be done on the backend side:
 
 1. Set `user.account-creation.require-email-verification` to true.
@@ -6,6 +8,11 @@ To make Liquid production ready, there are a few recommended configurations to b
 4. Set `privilege.can-use-cache` to true.
 5. Set options `redis.port`, `redis.host`, `redis.username`, `redis.password`, and `redis.db`.
 6. Configure the MongoDB URL by setting `mongo-db.connection-string`.
+
+## Important frontend configurations to update
+
+1. Set `user.account-creation.require-email-verification` to true.
+2. Set `privilege.can-reset-password` to true.
 
 ## Recommended configurations for MongoDB
 
