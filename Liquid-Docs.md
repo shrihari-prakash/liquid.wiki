@@ -10,6 +10,8 @@ There are a few dependencies for Liquid to run smoothly. First of all, you need 
 
 ## Installation
 
+These are instructions to get Liquid up and running for the first time, after that, it is preferrable to edit configurations by your own and restart it.
+
 1. Pull the docker image by using command `docker pull shrihariprakash/liquid`.
 2. Create a collection in your database named `clients` and insert the following document into the collection (Make sure you edit the frontend URIs and secret in the document below):
 
@@ -58,7 +60,7 @@ In development environment, swagger is available at http://localhost:2000/docs. 
 2. If the credentials are correct, the application redirects the control to the url specified in `redirect` parameter with the state and authorization code.
 3. In your application logic, you can use this code in exchange for an access and refresh token using the `authorization_code` grant.
 
-## Tinkering with Liquid configurations
+## Editing Liquid configurations
 
 Although there is a web app to edit your Liquid configurations, when you want to have fine grain control over your options, manually editing the configuration is your best bet. 
 
