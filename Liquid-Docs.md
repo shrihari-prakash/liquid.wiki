@@ -12,9 +12,51 @@ First of all, you need a MongoDB and Redis instance running. Redis is not absolu
 
 Secondly, you need a SendGrid account, because this is how Liquid sends emails to verify user accounts and reset account passwords. If you do not have a SendGrid account rightaway, you can disable SendGrid usage by disabling the following options: `user.account-creation.require-email-verification` (backend & frontend), `privilege.can-reset-password` (frontend). As you might notice, this will bypass email verifications when users are signing up and will also disable the forgot password button. Disabling these can be useful for development purposes.
 
+## The basics
+
+There are a few configuration files required for liquid to function:
+1. `app-config.json`: The frontend configuration file. This controls everything that the user sees in pages like login, signup, etc. Heavily used for cosmetic changes, but also controls enabling and disabling certain features shown in forms.
+2. `.env`: The backend configuration file. This is the file where all your important liquid configurations and secrets are stored. Like MongoDB URL, Redis credentials, what features to enable in the system, etc.
+3. `scope-extensions.json`: The scopes file (Optional). OAuth systems usually determine if a user is allowed to access an API by checking if they have access to the scope associated with the API. More about this later.
+
+## Editing Liquid configurations
+
+Although there is a web app to edit your Liquid configurations, when you want to have fine grain control over your options, manually editing the configuration is your best bet. 
+
+### Backend
+
+All the available configurations are listed in this file: https://github.com/shrihari-prakash/liquid/blob/main/src/service/configuration/options.json
+When you want to set an option, just copy the `envName` field of the option you are trying to set and add it to your .env file.
+
+Here's a sample `.env` file for the most minimal setup of Liquid:
+
+```env
+MONGO_DB_CONNECTION_STRING=mongodb://localhost:27017/liquid
+SYSTEM_APP_NAME=My App
+SYSTEM_STATIC_APP_CONFIG_ABSOLUTE_PATH=/environment/app-config.json
+USER_ACCOUNT_CREATION_REQUIRE_EMAIL_VERIFICATION=false
+```
+
+### Frontend
+
+All the available configurations are listed in this file: https://github.com/shrihari-prakash/liquid/blob/main/src/public/configuration/options.json
+When you want to set an option, you would copy the `name` field of the option and set it in app-config.json.
+
+Here's a sample `app-config.json` file:
+```json
+{
+  "oauth.client-id": "application_client",
+  "oauth.redirect-uri": "{{your-oauth-redirect-uri}}",
+  "content.app-name": "My App",
+  "content.app-tagline": "My App Tagline."
+  "user.account-creation.require-email-verification": false,
+  "privilege.can-reset-password": false
+}
+```
+
 ## Installation
 
-These are instructions to get Liquid up and running for the first time, after that, it is preferrable to edit configurations by your own and restart it.
+Now that we have our configuration files ready, let's boot up liquid with those configurations.
 
 1. Pull the docker image by using command `docker pull shrihariprakash/liquid`.
 2. Create a collection in your database named `clients` and insert the following document into the collection (Make sure you edit the frontend URIs and secret in the document below):
@@ -35,63 +77,40 @@ These are instructions to get Liquid up and running for the first time, after th
 }
 ```
 
-3. Go to [Liquid Option Manager (Frontend)](https://liquid-om.netlify.app/frontend) and edit your frontend configurations. Edit properties `oauth.client-id` and `oauth.redirect-uri` to values from the document you just inserted into clients collection and export it. Feel free to explore other options related to UI customizations.
-4. Now go to [Liquid Option Manager (Backend)](https://liquid-om.netlify.app/backend) and edit your backend configurations. For the most minimal setup, you will need to set:
-   * `system.static.app-config-absolute-path` to `/environment/app-config.json`
-   * `mongo-db.connection-string`
-   * `sendgrid.api-key`
-   * `sendgrid.outbound-email-address`
-   * and options starting with `redis`. 
-5. Export the configuration and **save the file as `.env`** (preferrably put it on the same folder as your app-config.json).
-6. Now open terminal in the folder that contains your app-config.json.
-7. If you are on Windows, run `docker run -p 2000:2000 -v "%cd%":/environment --env-file .env --name liquid -itd shrihariprakash/liquid:latest`.
-8. If you are on Linux, run `docker run -p 2000:2000 -v "$(pwd)":/environment --env-file .env --name liquid -itd shrihariprakash/liquid:latest`.
-9. All done ✨, navigating to `host-machine:2000` should render login page. All the APIs are ready to be called from your other services. If the rest of your project is running on Node, you can use the [Liquid Node Connector](https://www.npmjs.com/package/liquid-node-connector) to authenticate users connecting to your service and also to get client tokens to interact with Liquid client APIs. [Click here for Swagger](https://shrihari-prakash.github.io/liquid-docs). Also see Sign Up and Login section in the bottom of this document to find how to handle redirects from your app for authentication.
+3. Edit properties `oauth.client-id` and `oauth.redirect-uri` in your `app-config.json` to values from the document you just inserted into clients collection. Feel free to explore other options related to UI customizations.
+4. Have your backend configurations ready in the file **`.env`** (preferably put it on the same folder as your app-config.json).
+5. Now open terminal in the folder that contains your `app-config.json` and `.env`.
+6. If you are on Windows, run `docker run -p 2000:2000 -v "%cd%":/environment --env-file .env --name liquid -itd shrihariprakash/liquid:latest`.
+7. If you are on Linux, run `docker run -p 2000:2000 -v "$(pwd)":/environment --env-file .env --name liquid -itd shrihariprakash/liquid:latest`.
+8. All done ✨, navigating to `host-machine:2000` should render login page. All the APIs are ready to be called from your other services. If the rest of your project is running on Node, you can use the [Liquid Node Connector](https://www.npmjs.com/package/liquid-node-connector) to authenticate users connecting to your service and also to get client tokens to interact with Liquid client APIs. [Click here for Swagger](https://shrihari-prakash.github.io/liquid-docs). Also see Sign Up and Login section in the bottom of this document to find how to handle redirects from your app for authentication.
 
-### API Documentation
-
-In development environment, swagger is available at http://localhost:2000/docs. This has the documentation for all the additional functionalities that the service offers apart from OAuth. For OAuth itself, any regular OAuth documentation should work with this. OAuth related functionalities are available at `/oauth`.
+## First time setup
 
 ### Sign Up
 
 1. To create an account, visit `/signup` and fill the details.
 2. Click on Create Account.
-3. If you are running this on dev mode, a code is printed in your console. Enter this code on the verification page.
+3. If you have email verifications enabled, a code is sent to your email. Enter this code on the verification page. If you have verifications disabled, you are redirected to login page.
+
+Liquid needs a super admin for the system that can provide access to all other users in the system. Once you signup for an account, you would need to make yourself super admin by editing the database entry for your account. Run the following commands in your MongoDB instance:
+
+```bash
+use liquid
+
+db.users.updateOne( { username: "your_username" },
+{
+  $set: {
+    role: "super_admin"
+  }
+})
+```
 
 ### Login
 
-1. To authenticate, redirect to `/login?redirect={{your_target_uri}}&theme={{light | dark}}` and enter your credentials. Note that the value of redirect parameter must be one of the values configured in `redirectUris` of Setup(2).
+1. To authenticate with liquid, redirect to `/login?redirect={{your_target_uri}}&theme={{light | dark}}` from your app (or you could just visit the login URL) and enter your credentials. Note that the value of redirect parameter must be one of the values configured in `redirectUris` of Setup(2).
 2. If the credentials are correct, the application redirects the control to the url specified in `redirect` parameter with the state and authorization code.
 3. In your application logic, you can use this code in exchange for an access and refresh token using the `authorization_code` grant.
 
-## Editing Liquid configurations
+### API Documentation
 
-Although there is a web app to edit your Liquid configurations, when you want to have fine grain control over your options, manually editing the configuration is your best bet. 
-
-### Backend
-
-All the available configurations are listed in this file: https://github.com/shrihari-prakash/liquid/blob/main/src/service/configuration/options.json
-When you want to set an option, you just copy the `envName` field of an option and add it to your .env file (mentioned in step 4 of installation).
-
-Here's a sample `.env` file:
-
-```env
-MONGO_DB_CONNECTION_STRING=mongodb://localhost:27017/liquid
-SYSTEM_APP_NAME=My App
-SYSTEM_STATIC_APP_CONFIG_ABSOLUTE_PATH=/environment/app-config.json
-```
-
-### Frontend
-
-All the available configurations are listed in this file: https://github.com/shrihari-prakash/liquid/blob/main/src/public/configuration/options.json
-When you want to set an option, you would copy the `name` field of the option and set it in app-config.json (step 3 of installation).
-
-Here's a sample `app-config.json` file:
-```json
-{
-  "oauth.client-id": "application_client",
-  "oauth.redirect-uri": "http://localhost:2000/health",
-  "content.app-name": "My App",
-  "content.app-tagline": "My App Tagline."
-}
-```
+In development environment, swagger is available at http://localhost:2000/docs. This has the documentation for all the additional functionalities that the service offers apart from OAuth. For OAuth itself, any regular OAuth documentation should work with this. OAuth related functionalities are available at `/oauth`.
