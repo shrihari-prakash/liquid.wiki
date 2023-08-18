@@ -6,6 +6,8 @@ Liquid uses a list of permission names (also known as scope) to determine if a u
 
 When you first setup liquid, you can assign scopes to other users by using the `/user/admin-api/access` end point. Here's a sample request to the endpoint which assigns a user access to some admin APIs:
 
+Request:
+
 ```
 POST https://liquid-host/user/admin-api/access
 ```
