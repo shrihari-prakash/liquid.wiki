@@ -42,17 +42,17 @@ There are a few dependencies for Liquid to run smoothly. First of all, you need 
 8. If you are on Linux, run `docker run -p 2000:2000 -v "$(pwd)":/environment --env-file .env --name liquid -itd shrihariprakash/liquid:latest`.
 9. All done ✨, navigating to `host-machine:2000` should render login page. All the APIs are ready to be called from your other services. If the rest of your project is running on Node, you can use the [Liquid Node Connector](https://www.npmjs.com/package/liquid-node-connector) to authenticate users connecting to your service and also to get client tokens to interact with Liquid client APIs. [Click here for Swagger](https://shrihari-prakash.github.io/liquid-docs). Also see Sign Up and Login section in the bottom of this document to find how to handle redirects from your app for authentication.
 
-### 📖 API Documentation:
+### API Documentation
 
 In development environment, swagger is available at http://localhost:2000/docs. This has the documentation for all the additional functionalities that the service offers apart from OAuth. For OAuth itself, any regular OAuth documentation should work with this. OAuth related functionalities are available at `/oauth`.
 
-### Sign Up:
+### Sign Up
 
 1. To create an account, visit `/signup` and fill the details.
 2. Click on Create Account.
 3. If you are running this on dev mode, a code is printed in your console. Enter this code on the verification page.
 
-### Login:
+### Login
 
 1. To authenticate, redirect to `/login?redirect={{your_target_uri}}&theme={{light | dark}}` and enter your credentials. Note that the value of redirect parameter must be one of the values configured in `redirectUris` of Setup(2).
 2. If the credentials are correct, the application redirects the control to the url specified in `redirect` parameter with the state and authorization code.
