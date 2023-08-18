@@ -99,16 +99,13 @@ docker run -p 2000:2000 -v "$(pwd)":/environment --env-file .env --name liquid -
 
 ## First time setup
 
-> [!NOTE]  
-> Highlights information that users should take into account, even when skimming.
+Now we have our liquid instance running. That's fantastic! There's just one more thing to do. Assign someone as the system administrator. Liquid needs a super admin for the system that can provide access to all other users in the system. To do this, create an account on Liquid by doing the following:
 
-### Sign Up
-
-1. To create an account, visit `/signup` and fill the details.
+1. Visit `/signup` and fill the details.
 2. Click on Create Account.
 3. If you have email verifications enabled, a code is sent to your email. Enter this code on the verification page. If you have verifications disabled, you are redirected to the login page. Do not login yet.
 
-Liquid needs a super admin for the system that can provide access to all other users in the system. Once you signup for an account, you would need to make yourself super admin by editing the database entry for your account. This is the last time you will touch the database manually. Run the following commands in your MongoDB instance:
+Once you sign up for an account, you would need to make yourself super admin by editing the database entry for your account. This is the last time you will touch the database manually. Run the following commands in your MongoDB instance:
 
 ```bash
 use liquid
