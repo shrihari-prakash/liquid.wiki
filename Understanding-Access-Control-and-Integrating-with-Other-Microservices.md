@@ -1,10 +1,10 @@
 ## Introduction to scope based access control
 
-Liquid uses a list of permission names (also known as scopes) to determine if a user is authorized to access a specific API / resource. There is a set of default permissions assigned to users at the time of account creation. By default, the scope assigned is `user.delegated.all`, but it can be changed by setting the option `user.account-creation.default-scope` to a comma separated list of scopes you would like to be assigned for a user at the account creation phase. `user.delegated.all` means the user has access to all user level APIs like follow, unfollow, block, unblock and profile edit, but no access to admin level APIs.
+Liquid uses a list of permission names (also known as scopes) to determine if a user is authorized to access a specific API / resource. There is a set of default permissions assigned to users at the time of account creation. By default, the scope assigned is `delegated:all`, but it can be changed by setting the option `user.account-creation.default-scope` to a comma separated list of scopes you would like to be assigned for a user at the account creation phase. `delegated:all` means the user has access to all user level APIs like follow, unfollow, block, unblock and profile edit, but no access to admin level APIs.
 
 [See list of all scopes available in Liquid](https://github.com/shrihari-prakash/liquid/blob/main/src/service/scope-manager/scopes.json)
 
-You can assign additional scopes to users than the ones assigned at the time of account creation by using the `/user/admin-api/access` endpoint. You either need to be a super_admin or you need to have access to the scope `user.admin.access.write` to use this API. Here's a sample request to the endpoint which assigns a user access to some admin APIs:
+You can assign additional scopes to users than the ones assigned at the time of account creation by using the `/user/admin-api/access` endpoint. You either need to be a super_admin or you need to have access to the scope `admin:profile:access:write` to use this API. Here's a sample request to the endpoint which assigns a user access to some admin APIs:
 
 Request:
 
@@ -18,20 +18,20 @@ Body:
 {
   "targets": ["list", "of", "user", "ids"],
   "targetType": "user",
-  "scope": ["user.admin.profile.all", "user.admin.profile.ban.write", "user.admin.client.write"],
+  "scope": ["admin:profile:all", "admin:profile:ban:write", "admin:profile:credits:write"],
   "status": true
 }
 ```
 
 The above request provides an user permissions to edit other user's profile info, ban other users in the system and create OAuth clients that can access client APIs. `targetType` can be either `user` or `client` which means it is also possible to assign scopes to OAuth clients.
 
-> ⚠ WARNING: As a general best practice, it is preferrable to assign permissions to users starting with the least privilege and then move up to more generic permissions if they need more. Assigning scopes like `*` and `user.admin.all` can give users more permissions than they actually require and can be catastrophic. Don't shoot yourself in the foot.
+> ⚠ WARNING: As a general best practice, it is preferrable to assign permissions to users starting with the least privilege and then move up to more generic permissions if they need more. Assigning scopes like `*` and `admin:all` can give users more permissions than they actually require and can be catastrophic. Don't shoot yourself in the foot.
 
 You can remove permissions by sending `status` attribute as false.
 
 ## Extending the Scope list
 
-If you have the need to add some additional scopes in the service, which you probably will (for instance, you might want to introduce a scope called `user.delegated.chat.read` which controls if users can read a chat in your chat microservice), you can do so by passing to Liquid a JSON file that contains the metadata about the new scopes.
+If you have the need to add some additional scopes in the service, which you probably will (for instance, you might want to introduce a scope called `delegated:chat:read` which controls if users can read a chat in your chat microservice), you can do so by passing to Liquid a JSON file that contains the metadata about the new scopes.
 
 Here's a sample `scope-extensions.json` file:
 
@@ -43,24 +43,24 @@ Here's a sample `scope-extensions.json` file:
     "parent": "*"
   },
   {
-    "name": "user.delegated.chat.all",
+    "name": "delegated:chat:all",
     "description": "View and manage your chats.",
-    "parent": "user.delegated.all"
+    "parent": "delegated:all"
   },
   {
-    "name": "user.delegated.chat.read",
+    "name": "delegated:chat:read",
     "description": "View your chat history.",
-    "parent": "user.delegated.chat.all"
+    "parent": "delegated:chat:all"
   },
   {
-    "name": "user.delegated.chat.write",
+    "name": "delegated:chat:write",
     "description": "Manage your chat history.",
-    "parent": "user.delegated.chat.all"
+    "parent": "delegated:chat:all"
   }
 ]
 ```
 
-The `parent` field specifies the hierarchy of permissions. In this case, if a user is assigned `user.delegated.follow.all`, they implicitly have the permissions `user.delegated.follow.read` and `user.delegated.follow.write`.
+The `parent` field specifies the hierarchy of permissions. In this case, if a user is assigned `delegated:chat:all`, they implicitly have the permissions `delegated:chat:read` and `delegated:chat:write`.
 
 Once this file is ready, you can extend the Liquid scopes by providing the path to this file in the option `system.scope-extension-file-path`. Note that scope tree is printed by Liquid when you run the service. Check the logs to see if the extended hierarchy is as indented.
 
@@ -74,26 +74,26 @@ You can verify the scope of the token by using the `result.scope` field of the `
 
 The scope field tells you only the list of scopes that were authorized for the token. It is not an exhaustive list of all sub scopes. It is your responsibility to determine if a user has permissions to the requested scope by iterating to the parent scope if the scope field does not contain the permission you expect.
 
-For instance, a user might have permissions for `user.delegated.chat.all`, it is up to you to assume in your chat write API that the user also has permissions to `user.delegated.chat.write`.
+For instance, a user might have permissions for `delegated:chat:all`, it is up to you to assume in your chat write API that the user also has permissions to `delegated:chat:write`.
 
 Here's a sample implementation in JavaScript to check if a scope is allowed in the list of scopes:
 
 ```js
 let scopes = [
   {
-    "name": "user.delegated.chat.all",
+    "name": "delegated:chat:all",
     "description": "View and manage your chats.",
-    "parent": "user.delegated.all"
+    "parent": "delegated:all"
   },
   {
-    "name": "user.delegated.chat.read",
+    "name": "delegated:chat:read",
     "description": "View your chat history.",
-    "parent": "user.delegated.chat.all"
+    "parent": "delegated:chat:all"
   },
   {
-    "name": "user.delegated.chat.write",
+    "name": "delegated:chat:write",
     "description": "Manage your chat history.",
-    "parent": "user.delegated.chat.all"
+    "parent": "delegated:chat:all"
   }
 ]
 
@@ -114,7 +114,7 @@ function isScopeAllowed(scope, allowedScopes) {
 }
 
 console.log(
-  isScopeAllowed("user.delegated.chat.read", ["user.delegated.chat.all"])
+  isScopeAllowed("delegated:chat:read", ["delegated:chat:all"])
 ); // true
 
 ```
