@@ -53,6 +53,7 @@ REDIS_DB=0
 # REDIS_PASSWORD=password
 SYSTEM_APP_NAME=My App
 SYSTEM_STATIC_APP_CONFIG_ABSOLUTE_PATH=/environment/app-config.json
+CAN_RESET_PASSWORD=false
 USER_ACCOUNT_CREATION_REQUIRE_EMAIL_VERIFICATION=false
 ```
 
@@ -69,8 +70,6 @@ Here's a sample `app-config.json` file:
   "oauth.redirect-uri": "{{your-default-oauth-redirect-uri}}",
   "content.app-name": "My App",
   "content.app-tagline": "My App Tagline."
-  "user.account-creation.require-email-verification": false,
-  "privilege.can-reset-password": false
 }
 ```
 
