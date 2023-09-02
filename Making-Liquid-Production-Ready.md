@@ -6,17 +6,12 @@ To make Liquid production ready, there are a few recommended configurations to b
 2. Set `system.reverse-proxy-mode` to true if you intend to use a reverse proxy like Nginx.
 3. Set `environment` to production.
 4. Set `user.account-creation.require-email-verification` to true.
-5. Set `sendgrid.api-key` to your SendGrid API key.
-6. Set `sendgrid.outbound-email-address` to the email address that you intend to send emails to users from.
-7. Set `privilege.can-use-cache` to true.
-8. Set options `redis.port`, `redis.host`, `redis.username`, `redis.password`, and `redis.db`.
-9. Configure the MongoDB URL by setting `mongo-db.connection-string`.
-
-
-## Important frontend configurations to update
-
-1. Set `user.account-creation.require-email-verification` to true.
-2. Set `privilege.can-reset-password` to true.
+5. Set `privilege.can-reset-password` to true.
+6. Set `sendgrid.api-key` to your SendGrid API key.
+7. Set `sendgrid.outbound-email-address` to the email address that you intend to send emails to users from.
+8. Set `privilege.can-use-cache` to true.
+9. Set options `redis.port`, `redis.host`, `redis.username`, `redis.password`, and `redis.db`.
+10. Configure the MongoDB URL by setting `mongo-db.connection-string`.
 
 ## Recommended configurations for MongoDB
 
