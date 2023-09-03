@@ -1,4 +1,3 @@
-### Development
 1. Run `npm i`.
 2. Run the following command (without brackets):
 ```bash
