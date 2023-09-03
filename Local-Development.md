@@ -1,4 +1,4 @@
-> This page is only for people who wish to contribute to Liquid or would like to run and debug Liquid on local machine. For everyone else, instructions to run Liquid is on Wiki home.
+> This page is only for people who wish to contribute to Liquid or would like to run and debug Liquid on local machine. For everyone else, instructions to run Liquid is on the [Liquid Wiki Home](https://github.com/shrihari-prakash/liquid/wiki).
 
 1. Run `npm i`.
 2. Run the following command (without brackets):
