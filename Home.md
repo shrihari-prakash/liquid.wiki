@@ -107,7 +107,22 @@ docker run -p 2000:2000 -v "%cd%":/environment --env-file .env --name liquid -it
 ```bash
 docker run -p 2000:2000 -v "$(pwd)":/environment --env-file .env --name liquid -itd shrihariprakash/liquid:latest
 ```
-8. All done ✨, navigating to `host-machine:2000` should render login page. All the APIs are ready to be called from your other services. If the rest of your project is running on Node, you can use the [Liquid Node Connector](https://www.npmjs.com/package/liquid-node-connector) to authenticate users connecting to your service and also to get client tokens to interact with Liquid client APIs. [Click here for Swagger](https://shrihari-prakash.github.io/liquid-docs). Also see Sign Up and Login section in the bottom of this document to find how to handle redirects from your app for authentication.
+8. Alternatively, you can use docker compose for easy restarts:
+```yaml
+version: '3'
+services:
+  liquid:
+    image: shrihariprakash/liquid:latest
+    container_name: liquid
+    ports:
+      - "2000:2000"
+    volumes:
+      - .:/environment # Replace . with the folder that contains app-config.json and .env
+    env_file:
+      - .env
+
+```
+9. All done ✨, navigating to `host-machine:2000` should render login page. All the APIs are ready to be called from your other services. If the rest of your project is running on Node, you can use the [Liquid Node Connector](https://www.npmjs.com/package/liquid-node-connector) to authenticate users connecting to your service and also to get client tokens to interact with Liquid client APIs. [Click here for Swagger](https://shrihari-prakash.github.io/liquid-docs). Also see Sign Up and Login section in the bottom of this document to find how to handle redirects from your app for authentication.
 
 ## First time setup
 
