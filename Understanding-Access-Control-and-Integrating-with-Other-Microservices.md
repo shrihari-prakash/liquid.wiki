@@ -19,7 +19,7 @@ Body:
   "targets": ["list", "of", "user", "ids"],
   "targetType": "user",
   "scope": ["admin:profile:all", "admin:profile:ban:write", "admin:profile:credits:write"],
-  "status": true
+  "operation": "set"
 }
 ```
 
