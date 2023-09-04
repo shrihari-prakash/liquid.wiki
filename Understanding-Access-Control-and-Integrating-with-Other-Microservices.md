@@ -23,7 +23,7 @@ Body:
 }
 ```
 
-The above request provides an user permissions to edit other user's profile info, ban other users in the system and create OAuth clients that can access client APIs. `targetType` can be either `user` or `client` which means it is also possible to assign scopes to OAuth clients.
+The above request provides an user permissions to edit other user's profile info, ban other users in the system and create OAuth clients that can access client APIs. `targetType` can be either `user` or `client` which means it is also possible to assign scopes to OAuth clients. Use operations `del` or `add` for more granular control.
 
 > ⚠ WARNING: As a general best practice, it is preferrable to assign permissions to users starting with the least privilege and then move up to more generic permissions if they need more. Assigning scopes like `*` and `admin:all` can give users more permissions than they actually require and can be catastrophic. Don't shoot yourself in the foot.
 
