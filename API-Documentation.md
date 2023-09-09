@@ -8,7 +8,7 @@ Restricted to system admins. Super Admin role has access to all these APIs. To p
 <summary>
 <h2 style="margin: 0">Access Provisioning</h2>
 <br/>
-Add or remove scopes in user profiles. Read more about access control [here](https://github.com/shrihari-prakash/liquid/wiki/Understanding-Access-Control-and-Integrating-with-Other-Microservices).
+Add or remove scopes in user profiles.
 </summary>
 
 ### Authentication
@@ -16,6 +16,10 @@ Requires delegated authentication.
 
 ### Scope
 `admin:profile:access:write` (or) role = `super_admin`
+
+### Before You Start
+
+Read more about access control [here](https://github.com/shrihari-prakash/liquid/wiki/Understanding-Access-Control-and-Integrating-with-Other-Microservices).
 
 ### URL
 <b>POST /user/admin-api/access</b>
@@ -266,15 +270,15 @@ Requires delegated authentication.
 * `admin:profile:sensitive:medium:write`
 * `admin:profile:sensitive:low:write`
 
-### Special Instructions
+### Before You Start
 Adjust the editable fields for the system using option `admin-api.user.profile.editable-fields`.
 
 If you want to be more granular about the field write access per person, they can be granted specifically scopes that allow editing a field that lies in a particular sensitivity level. Fields are typically categorised into 4 categories according to how sensitive they are:
 
 * **Extreme sensitive fields**: scope, deleted, deletedDate
-* **High sensitive fields**: username, password, role, verified, addressLine1, addressLine2, city, country, pincode, isBanned, bannedDate, bannedReason, isRestricted, restrictedReason, restrictedDate, creationIp
-* **Medium Sensitive Fields**: profilePictureUrl, profilePicturePath, isPrivate, email, emailVerified, phone, phoneVerified, secondaryPhone, secondaryPhoneVerified, isSubscribed, subscriptionExpiry, subscriptionTier, credits
-* **Low Sensitive Fields**: firstName, middleName, lastName, gender, preferredLanguage, designation, bio, customLink, pronouns, organization, invitedBy
+* **High sensitive fields**: username, password, role, verified, addressLine1, addressLine2, city, country, pincode
+* **Medium Sensitive Fields**: email, emailVerified, phone, phoneVerified, secondaryPhone, secondaryPhoneVerified, credits
+* **Low Sensitive Fields**: firstName, middleName, lastName, gender, preferredLanguage, designation, bio, customLink, pronouns, organization
 
 Once you have identified the level of write access you want to provide a user, you can provide them the respective scope in the format`admin:profile:sensitive:<sensitivity-level>:write`. Note that sensitivity extreme does not immediately grant access to sensitivity low, medium and high. Sensitivity levels have to be provided for all required levels.
 
