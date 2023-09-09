@@ -8,15 +8,19 @@ Restricted to system admins. Super Admin role has access to all these APIs. To p
 Add or remove scopes in user profiles.
 </summary>
 
+<!-- no toc -->
 ### Authentication
 Requires delegated authentication.
 
+<!-- no toc -->
 ### Scope
 `admin:profile:access:write` (or) role = `super_admin`
 
+<!-- no toc -->
 ### URL
 <b>POST /user/admin-api/access</b>
 
+<!-- no toc -->
 ### Request Body
 
 | Parameter | Type | Description | Required / Optional |
@@ -26,6 +30,7 @@ Requires delegated authentication.
 | scope | array | Array of scope names. See full list [here](https://github.com/shrihari-prakash/liquid/blob/main/src/service/scope-manager/scopes.json) | Required |
 | operation | enum(`set`, `add`, `del`) | Specifies the type of modification. | Required |
 
+<!-- no toc -->
 ### Request Sample (JSON)
 
 ```json
@@ -41,11 +46,14 @@ Requires delegated authentication.
   "operation": "set"
 }
 ```
+
+<!-- no toc -->
 ### Response Parameters
 | Parameter | Type | Description |
 | ------------- | ------------- | ------------- |
 | ok | integer | 0 or 1 |
 
+<!-- no toc -->
 ### Response Sample
 ```json
 {
