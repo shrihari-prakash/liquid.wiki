@@ -245,3 +245,69 @@ Requires delegated authentication.
 }
 ```
 </details>
+
+<details>
+<summary>
+<h2>Update User Info</h2>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Creates users using a given array of user details.
+</summary>
+
+### Authentication
+Requires delegated authentication.
+
+### Scope
+* `admin:profile:create:write`
+* `admin:profile:sensitive:extreme:write`
+* `admin:profile:sensitive:high:write`
+* `admin:profile:sensitive:medium:write`
+* `admin:profile:sensitive:low:write`
+
+### Special Instructions
+Adjust the editable fields for the system using option `admin-api.user.profile.editable-fields`. Grant level of edit sensitivity using scopes `admin:profile:sensitive:<sensitivity-level>:write`
+
+### URL
+<b>POST /user/admin-api/create</b>
+
+### Request Body
+
+| Parameter | Type | Description | Required / Optional |
+| ------------- | ------------- | ------------- | ------------- |
+| target | string | `_id` of the user. | Required |
+| username | string | Username for the user. Contains text, numbers and _ and at least 8 letters | Required |
+| firstName | string | First name of the user. | Required |
+| lastName | string | Last name of the user. | Required |
+| email | string | Email address of the user. | Required |
+| password | string | Password for the user. | Required |
+| role | string | Role of the user. Target role be ranked less than the user calling the API or must be a super admin. | Optional |
+| phoneCountryCode | string | Vaid country code. | Optional |
+| phone| string | Phone number of the user. | Optional |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "username": "john_doe",
+    "firstName": "John",
+    "lastName": "Doe",
+    "role": "user",
+    "phoneCountryCode": "+00",
+    "phone": "0000000000",
+    "email": "user@example.com",
+    "password": "$uper&ecurePassw0rd"
+  }
+]
+```
+### Response Parameters
+| Parameter | Type | Description |
+| ------------- | ------------- | ------------- |
+| ok | integer | 0 or 1 |
+
+### Response Sample
+```json
+{
+  "ok": 1
+}
+```
+</details>
