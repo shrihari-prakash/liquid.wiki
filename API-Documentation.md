@@ -278,6 +278,8 @@ If you want to be more granular about the field write access per person, they ca
 
 Once you have identified the level of write access you want to provide an user, you can provide them the respective scope in the format`admin:profile:sensitive:<sensitivity-level>:write`. Note that sensitivity extreme does not immediately grant access to sensitivity low, medium and high. Sensitivity levels have to be provided for all required levels.
 
+By default, Liquid does not allow editing anything before assigning the sensitivity scopes.
+
 ### URL
 <b>PATCH /user/admin-api/user</b>
 
