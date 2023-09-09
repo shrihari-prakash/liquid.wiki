@@ -1,4 +1,4 @@
-<!-- TOC -->
+<!-- omit in toc -->
 # Admin APIs
 Restricted to system admins. Super Admin role has access to all these APIs. To provide access to other users, Super Admin needs to explicitly provide permissions using POST `user/admin-api/access` API. Needs an `authorization_code` grant login.
 
@@ -866,4 +866,3 @@ Requires client authentication.
 }
 ```
 </details>
-<!-- /TOC -->
