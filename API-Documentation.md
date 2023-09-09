@@ -269,7 +269,7 @@ Requires delegated authentication.
 ### Special Instructions
 Adjust the editable fields for the system using option `admin-api.user.profile.editable-fields`.
 
-If you want to be more granular about the fields per person, they can be granted specifically scopes that allow editing a field that lies in a particular sensitivity level. Fields are typically categorised into 4 categories according to how sensitive they are:
+If you want to be more granular about the field write access per person, they can be granted specifically scopes that allow editing a field that lies in a particular sensitivity level. Fields are typically categorised into 4 categories according to how sensitive they are:
 
 * **Extreme sensitive fields**: scope, deleted, deletedDate
 * **High sensitive fields**: username, password, role, verified, addressLine1, addressLine2, city, country, pincode, isBanned, bannedDate, bannedReason, isRestricted, restrictedReason, restrictedDate, creationIp
