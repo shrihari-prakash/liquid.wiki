@@ -3,7 +3,7 @@ Restricted to system admins. Super Admin role has access to all these APIs. To p
 
 <details>
 <summary>
-<h2>Access Provisioning</h2>
+<h2 style="margin: 0">Access Provisioning</h2>
 <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;Add or remove scopes in user profiles.
 </summary>
@@ -53,7 +53,6 @@ Requires delegated authentication.
 }
 ```
 </details>
-
 
 <details>
 <summary>
