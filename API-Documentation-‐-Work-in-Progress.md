@@ -5,7 +5,7 @@ Restricted to system admins. Super Admin role has access to all these APIs. To p
 <summary>
 <h2 style="margin: 0">Access Provisioning</h2>
 <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Add or remove scopes in user profiles.
+Add or remove scopes in user profiles.
 </summary>
 
 ### Authentication
@@ -58,7 +58,7 @@ Requires delegated authentication.
 <summary>
 <h2>Create Users</h2>
 <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Creates users using a given array of user details.
+Creates users using a given array of user details.
 </summary>
 
 ### Authentication
@@ -118,7 +118,7 @@ Requires delegated authentication.
 <summary>
 <h2>List Users</h2>
 <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;List users in the system.
+List users in the system.
 </summary>
 
 ### Authentication
@@ -184,7 +184,7 @@ Requires delegated authentication.
 <summary>
 <h2>Get User Info</h2>
 <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Get information about a user from their ID.
+Get information about a user from their ID.
 </summary>
 
 ### Authentication
@@ -249,7 +249,7 @@ Requires delegated authentication.
 <summary>
 <h2>Update User Info</h2>
 <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Creates users using a given array of user details.
+Creates users using a given array of user details.
 </summary>
 
 ### Authentication
