@@ -273,7 +273,7 @@ If you want to be more granular about the field write access per person, they ca
 
 * **Extreme sensitive fields**: scope, deleted, deletedDate
 * **High sensitive fields**: username, password, role, verified, addressLine1, addressLine2, city, country, pincode, isBanned, bannedDate, bannedReason, isRestricted, restrictedReason, restrictedDate, creationIp
-* **Medium Sensitive Fields**: profilePictureUrl, profilePicturePath, isPrivate, enail, emailVerified, phone, phoneVerified, secondaryPhone, secondaryPhoneVerified, isSubscribed, subscriptionExpiry, subscriptionTier, credits
+* **Medium Sensitive Fields**: profilePictureUrl, profilePicturePath, isPrivate, email, emailVerified, phone, phoneVerified, secondaryPhone, secondaryPhoneVerified, isSubscribed, subscriptionExpiry, subscriptionTier, credits
 * **Low Sensitive Fields**: firstName, middleName, lastName, gender, preferredLanguage, designation, bio, customLink, pronouns, organization, invitedBy
 
 Once you have identified the level of write access you want to provide an user, you can provide them the respective scope in the format`admin:profile:sensitive:<sensitivity-level>:write`. Note that sensitivity extreme does not immediately grant access to sensitivity low, medium and high. Sensitivity levels have to be provided for all required levels.
