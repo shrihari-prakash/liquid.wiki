@@ -8,7 +8,7 @@ Restricted to system admins. Super Admin role has access to all these APIs. To p
 <summary>
 <h2 style="margin: 0">Access Provisioning</h2>
 <br/>
-Add or remove scopes in user profiles.
+Add or remove scopes in user profiles. Read more about access control [here](https://github.com/shrihari-prakash/liquid/wiki/Understanding-Access-Control-and-Integrating-with-Other-Microservices).
 </summary>
 
 ### Authentication
