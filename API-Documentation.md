@@ -280,7 +280,7 @@ Once you have identified the level of write access you want to provide an user, 
 
 By default, Liquid does not allow editing anything before assigning the sensitivity scopes.
 
-When editing roles, the role sent in the body should be of less priority in ranking than the user that is requesting the API unless the requesting user is a super_admin. For instance, a user cannot make someone an admin.
+When editing roles, the role sent in the body should be of less priority in ranking than the user that is requesting the API unless the requesting user is a super_admin. For instance, a user with role ‘user’ cannot make someone an ‘admin’.
 
 ### URL
 <b>PATCH /user/admin-api/user</b>
