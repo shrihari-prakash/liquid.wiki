@@ -266,7 +266,7 @@ Requires delegated authentication.
 Adjust the editable fields for the system using option `admin-api.user.profile.editable-fields`. Grant level of edit sensitivity using scopes `admin:profile:sensitive:<sensitivity-level>:write`
 
 ### URL
-<b>POST /user/admin-api/create</b>
+<b>PATCH /user/admin-api/user</b>
 
 ### Request Body
 
@@ -302,6 +302,195 @@ Adjust the editable fields for the system using option `admin-api.user.profile.e
 | Parameter | Type | Description |
 | ------------- | ------------- | ------------- |
 | ok | integer | 0 or 1 |
+
+### Response Sample
+```json
+{
+  "ok": 1
+}
+```
+</details>
+
+<details>
+<summary>
+<h2>Get Editable Fields</h2>
+<br/>
+Get the field names you can edit while using <b>PATCH /user/admin-api/user</b>.
+</summary>
+
+### Authentication
+Requires delegated authentication.
+
+### Scope
+`admin:configuration:read`
+
+### URL
+<b>POST /user/admin-api/create</b>
+
+### Response Data Parameters
+| Parameter | Type | Description |
+| ------------- | ------------- | ------------- |
+| editableFields | array | Array of fields that are editable by the current user. |
+
+### Response Sample
+```json
+{
+  "data": {
+    "editableFields": [
+      "string"
+    ]
+  }
+}
+```
+</details>
+
+<details>
+<summary>
+<h2>Ban User</h2>
+<br/>
+Suspend a user from logging into Liquid.
+</summary>
+
+### Authentication
+Requires delegated authentication.
+
+### Scope
+`admin:profile:ban:write`
+
+### URL
+<b>POST /user/admin-api/ban</b>
+
+### Response Data Parameters
+| Parameter | Type | Description |
+| ------------- | ------------- | ------------- |
+| target | array | `_id` of the user to be banned or unbanned. |
+| state | boolean | Ban status. |
+
+### Request Sample
+```json
+{
+  "target": "0000000000000",
+  "state": true
+}
+```
+
+### Response Sample
+```json
+{
+  "ok": 1
+}
+```
+</details>
+
+<details>
+<summary>
+<h2>Restrict User</h2>
+<br/>
+Marks a user as restricted.
+</summary>
+
+### Authentication
+Requires delegated authentication.
+
+### Scope
+`admin:profile:restrict:write`
+
+### URL
+<b>POST /user/admin-api/restrict</b>
+
+### Response Data Parameters
+| Parameter | Type | Description |
+| ------------- | ------------- | ------------- |
+| target | array | `_id` of the user to be restricted or unrestricted. |
+| state | boolean | Ban status. |
+
+### Request Sample
+```json
+{
+  "target": "0000000000000",
+  "state": true
+}
+```
+
+### Response Sample
+```json
+{
+  "ok": 1
+}
+```
+</details>
+
+<details>
+<summary>
+<h2>Verify User</h2>
+<br/>
+Marks a user as restricted.
+</summary>
+
+### Authentication
+Requires delegated authentication.
+
+### Scope
+`admin:profile:verifications:write`
+
+### URL
+<b>POST /user/admin-api/verify</b>
+
+### Response Data Parameters
+| Parameter | Type | Description |
+| ------------- | ------------- | ------------- |
+| target | array | `_id` of the user to be verified or unverified. |
+| state | boolean | Ban status. |
+
+### Request Sample
+```json
+{
+  "target": "0000000000000",
+  "state": true
+}
+```
+
+### Response Sample
+```json
+{
+  "ok": 1
+}
+```
+</details>
+
+<details>
+<summary>
+<h2>Update User Credits</h2>
+<br/>
+Update credits of a user. Credits are usually similar to virtual money that you can use for controlling paid features. You can also use this as a reward points system.
+</summary>
+
+### Authentication
+Requires delegated authentication.
+
+### Scope
+`admin:profile:create:write`
+
+### Special Instructions
+* Adjust the number of credits that a user has while signing up using the option `user.account-creation.initial-credit-count`.
+
+### URL
+<b>POST /user/admin-api/verify</b>
+
+### Response Data Parameters
+| Parameter | Type | Description |
+| ------------- | ------------- | ------------- |
+| target | array | `_id` of the user to be verified or unverified. |
+| operation | enum(`increment`, `decrement`, `set`) | Operation to be performed on the credit value. |
+
+### Request Sample
+```json
+{
+  "target": "6291396efe7079829e49b723",
+  "operation": "increment",
+  "value": 50
+}
+```
 
 ### Response Sample
 ```json
