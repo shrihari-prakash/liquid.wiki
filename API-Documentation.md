@@ -428,7 +428,7 @@ Requires delegated authentication.
 <summary>
 <h2>Verify User</h2>
 <br/>
-Marks a user as restricted.
+Marks a user as verified.
 </summary>
 
 ### Authentication
