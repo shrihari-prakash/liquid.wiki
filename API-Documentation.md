@@ -169,7 +169,7 @@ Requires delegated authentication.
         "profilePictureUrl": "https://image.com/url",
         "pronouns": "he/him",
         "verified": true,
-        "varifiedDate": "2023-09-09T13:45:52.505Z",
+        "verifiedDate": "2023-09-09T13:45:52.505Z",
         "customLink": "https://custom.link",
         "followingCount": 250,
         "followerCount": 1058,
@@ -234,7 +234,7 @@ Requires delegated authentication.
         "profilePictureUrl": "https://image.com/url",
         "pronouns": "he/him",
         "verified": true,
-        "varifiedDate": "2023-09-09T13:45:52.505Z",
+        "verifiedDate": "2023-09-09T13:45:52.505Z",
         "customLink": "https://custom.link",
         "followingCount": 250,
         "followerCount": 1058,
@@ -688,7 +688,7 @@ Requires client authentication.
         "profilePictureUrl": "https://image.com/url",
         "pronouns": "he/him",
         "verified": true,
-        "varifiedDate": "2023-09-09T13:45:52.505Z",
+        "verifiedDate": "2023-09-09T13:45:52.505Z",
         "customLink": "https://custom.link",
         "followingCount": 250,
         "followerCount": 1058,
@@ -753,7 +753,7 @@ Requires client authentication.
         "profilePictureUrl": "https://image.com/url",
         "pronouns": "he/him",
         "verified": true,
-        "varifiedDate": "2023-09-09T13:45:52.505Z",
+        "verifiedDate": "2023-09-09T13:45:52.505Z",
         "customLink": "https://custom.link",
         "followingCount": 250,
         "followerCount": 1058,
@@ -991,7 +991,7 @@ Requires client authentication.
 ### Response Data Parameters
 | Parameter  | Type | Description  |
 | ------------- | ------------- | ------------- |
-| records | array | Array of users. |
+| records | array | Array of follower records. |
 
 ### Response Sample
 ```json
@@ -1000,30 +1000,34 @@ Requires client authentication.
   "data": {
     "records": [
       {
-        "_id": "0000000000000",
-        "firstName": "Rick",
-        "middleName": null,
-        "lastName": "Asthley",
-        "gender": "male",
-        "username": "rick_asthley",
-        "role": "user",
-        "bio": "Grab a straw, because you suck.",
-        "designation": "Software Engineer",
-        "profilePictureUrl": "https://image.com/url",
-        "pronouns": "he/him",
-        "verified": true,
-        "varifiedDate": "2023-09-09T13:45:52.505Z",
-        "customLink": "https://custom.link",
-        "followingCount": 250,
-        "followerCount": 1058,
-        "isPrivate": true,
-        "isSubscribed": true,
-        "subscriptionTier": "basic",
-        "subscriptionExpiry": "2023-09-09T13:45:52.505Z",
-        "isBanned": false,
-        "isRestricted": false,
-        "email": "rick_asthley@example.com",
-        "phone": "0000000000"
+        "_id": "1111111111111",
+        "approved": true,
+        "source": {
+          "_id": "0000000000000",
+          "firstName": "Rick",
+          "middleName": null,
+          "lastName": "Asthley",
+          "gender": "male",
+          "username": "rick_asthley",
+          "role": "user",
+          "bio": "Grab a straw, because you suck.",
+          "designation": "Software Engineer",
+          "profilePictureUrl": "https://image.com/url",
+          "pronouns": "he/him",
+          "verified": true,
+          "verifiedDate": "2023-09-09T13:45:52.505Z",
+          "customLink": "https://custom.link",
+          "followingCount": 250,
+          "followerCount": 1058,
+          "isPrivate": true,
+          "isSubscribed": true,
+          "subscriptionTier": "basic",
+          "subscriptionExpiry": "2023-09-09T13:45:52.505Z",
+          "isBanned": false,
+          "isRestricted": false,
+          "email": "rick_asthley@example.com",
+          "phone": "0000000000"
+        }
       }
     ]
   }
@@ -1067,30 +1071,34 @@ Requires client authentication.
   "data": {
     "records": [
       {
-        "_id": "0000000000000",
-        "firstName": "Rick",
-        "middleName": null,
-        "lastName": "Asthley",
-        "gender": "male",
-        "username": "rick_asthley",
-        "role": "user",
-        "bio": "Grab a straw, because you suck.",
-        "designation": "Software Engineer",
-        "profilePictureUrl": "https://image.com/url",
-        "pronouns": "he/him",
-        "verified": true,
-        "varifiedDate": "2023-09-09T13:45:52.505Z",
-        "customLink": "https://custom.link",
-        "followingCount": 250,
-        "followerCount": 1058,
-        "isPrivate": true,
-        "isSubscribed": true,
-        "subscriptionTier": "basic",
-        "subscriptionExpiry": "2023-09-09T13:45:52.505Z",
-        "isBanned": false,
-        "isRestricted": false,
-        "email": "rick_asthley@example.com",
-        "phone": "0000000000"
+        "_id": "1111111111111",
+        "approved": true,
+        "target": {
+          "_id": "0000000000000",
+          "firstName": "Rick",
+          "middleName": null,
+          "lastName": "Asthley",
+          "gender": "male",
+          "username": "rick_asthley",
+          "role": "user",
+          "bio": "Grab a straw, because you suck.",
+          "designation": "Software Engineer",
+          "profilePictureUrl": "https://image.com/url",
+          "pronouns": "he/him",
+          "verified": true,
+          "verifiedDate": "2023-09-09T13:45:52.505Z",
+          "customLink": "https://custom.link",
+          "followingCount": 250,
+          "followerCount": 1058,
+          "isPrivate": true,
+          "isSubscribed": true,
+          "subscriptionTier": "basic",
+          "subscriptionExpiry": "2023-09-09T13:45:52.505Z",
+          "isBanned": false,
+          "isRestricted": false,
+          "email": "rick_asthley@example.com",
+          "phone": "0000000000"
+        }
       }
     ]
   }
