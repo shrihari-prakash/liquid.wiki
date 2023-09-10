@@ -963,3 +963,137 @@ Requires client authentication.
 }
 ```
 </details>
+
+<details>
+<summary>
+<h2>User Followers</h2>
+<br/>
+Get followers of a user.
+</summary>
+
+### Authentication
+Requires client authentication.
+
+### Scope
+`client:social:follow:read`
+
+### URL
+<b>GET /user/client-api/followers</b>
+
+### Query Parameters
+
+| Parameter  | Type | Description  | Required / Optional |
+| ------------- | ------------- | ------------- | ------------- |
+| target | integer | `_id` of the user. | Optional |
+| limit | integer | Records per page. | Optional |
+| offset | integer |`_id` field of last record in the previous page. | Optional |
+
+### Response Data Parameters
+| Parameter  | Type | Description  |
+| ------------- | ------------- | ------------- |
+| records | array | Array of users. |
+
+### Response Sample
+```json
+{
+  "ok": 1,
+  "data": {
+    "records": [
+      {
+        "_id": "0000000000000",
+        "firstName": "Rick",
+        "middleName": null,
+        "lastName": "Asthley",
+        "gender": "male",
+        "username": "rick_asthley",
+        "role": "user",
+        "bio": "Grab a straw, because you suck.",
+        "designation": "Software Engineer",
+        "profilePictureUrl": "https://image.com/url",
+        "pronouns": "he/him",
+        "verified": true,
+        "varifiedDate": "2023-09-09T13:45:52.505Z",
+        "customLink": "https://custom.link",
+        "followingCount": 250,
+        "followerCount": 1058,
+        "isPrivate": true,
+        "isSubscribed": true,
+        "subscriptionTier": "basic",
+        "subscriptionExpiry": "2023-09-09T13:45:52.505Z",
+        "isBanned": false,
+        "isRestricted": false,
+        "email": "rick_asthley@example.com",
+        "phone": "0000000000"
+      }
+    ]
+  }
+}
+```
+</details>
+
+<details>
+<summary>
+<h2>User Following</h2>
+<br/>
+Get the list of users that a user is following.
+</summary>
+
+### Authentication
+Requires client authentication.
+
+### Scope
+`client:social:follow:read`
+
+### URL
+<b>GET /user/client-api/following</b>
+
+### Query Parameters
+
+| Parameter  | Type | Description  | Required / Optional |
+| ------------- | ------------- | ------------- | ------------- |
+| target | integer | `_id` of the user. | Optional |
+| limit | integer | Records per page. | Optional |
+| offset | integer |`_id` field of last record in the previous page. | Optional |
+
+### Response Data Parameters
+| Parameter  | Type | Description  |
+| ------------- | ------------- | ------------- |
+| records | array | Array of users. |
+
+### Response Sample
+```json
+{
+  "ok": 1,
+  "data": {
+    "records": [
+      {
+        "_id": "0000000000000",
+        "firstName": "Rick",
+        "middleName": null,
+        "lastName": "Asthley",
+        "gender": "male",
+        "username": "rick_asthley",
+        "role": "user",
+        "bio": "Grab a straw, because you suck.",
+        "designation": "Software Engineer",
+        "profilePictureUrl": "https://image.com/url",
+        "pronouns": "he/him",
+        "verified": true,
+        "varifiedDate": "2023-09-09T13:45:52.505Z",
+        "customLink": "https://custom.link",
+        "followingCount": 250,
+        "followerCount": 1058,
+        "isPrivate": true,
+        "isSubscribed": true,
+        "subscriptionTier": "basic",
+        "subscriptionExpiry": "2023-09-09T13:45:52.505Z",
+        "isBanned": false,
+        "isRestricted": false,
+        "email": "rick_asthley@example.com",
+        "phone": "0000000000"
+      }
+    ]
+  }
+}
+```
+</details>
