@@ -537,6 +537,10 @@ Requires client authentication.
 ### Scope
 `client:profile:access:write`
 
+### Before You Start
+
+Read more about access control [here](https://github.com/shrihari-prakash/liquid/wiki/Understanding-Access-Control-and-Integrating-with-Other-Microservices).
+
 ### URL
 <b>POST /user/client-api/access</b>
 
