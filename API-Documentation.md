@@ -88,7 +88,7 @@ Requires delegated authentication.
 | email | string | Email address of the user. | Required |
 | password | string | Password for the user. | Required |
 | role | string | Role of the user. Target role be ranked less than the user calling the API or must be a super admin. | Optional |
-| phoneCountryCode | string | Vaid country code. | Optional |
+| phoneCountryCode | string | Valid country code. | Optional |
 | phone| string | Phone number of the user. | Optional |
 
 ### Request Sample (JSON)
@@ -300,7 +300,7 @@ When editing roles, the role sent in the body should be of less priority in rank
 | email | string | Email address of the user. | Required |
 | password | string | Password for the user. | Required |
 | role | string | Role of the user. | Optional |
-| phoneCountryCode | string | Vaid country code. | Optional |
+| phoneCountryCode | string | Valid country code. | Optional |
 | phone| string | Phone number of the user. | Optional |
 
 ### Request Sample (JSON)
@@ -607,7 +607,7 @@ Requires client authentication.
 | email | string | Email address of the user. | Required |
 | password | string | Password for the user. | Required |
 | role | string | Role of the user. Target role be ranked less than the user calling the API or must be a super admin. | Optional |
-| phoneCountryCode | string | Vaid country code. | Optional |
+| phoneCountryCode | string | Valid country code. | Optional |
 | phone| string | Phone number of the user. | Optional |
 
 ### Request Sample (JSON)
