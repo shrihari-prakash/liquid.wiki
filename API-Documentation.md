@@ -889,3 +889,77 @@ Requires client authentication.
 }
 ```
 </details>
+
+<details>
+<summary>
+<h2>Read Block Status</h2>
+<br/>
+Check if a given source user has blocked the target user.
+</summary>
+
+### Authentication
+Requires client authentication.
+
+### Scope
+`client:social:block:read`
+
+### URL
+<b>GET /user/client-api/block-status</b>
+
+### Query Parameters
+| Parameter | Type | Description |
+| ------------- | ------------- | ------------- |
+| source | string | `_id` of the source user. |
+| target | string | `_id` of the target user. |
+
+### Response Data Parameters
+| Parameter  | Type | Description  |
+| ------------- | ------------- | ------------- |
+| blocked | boolean | Specifies if the source user blocked the target user. |
+
+### Response Sample
+```json
+{
+  "data": {
+    "blocked": true
+  }
+}
+```
+</details>
+
+<details>
+<summary>
+<h2>Read Follow Status</h2>
+<br/>
+Check if a given source user is following the target user.
+</summary>
+
+### Authentication
+Requires client authentication.
+
+### Scope
+`client:social:follow:read`
+
+### URL
+<b>GET /user/client-api/follow-status</b>
+
+### Query Parameters
+| Parameter | Type | Description |
+| ------------- | ------------- | ------------- |
+| source | string | `_id` of the source user. |
+| target | string | `_id` of the target user. |
+
+### Response Data Parameters
+| Parameter  | Type | Description  |
+| ------------- | ------------- | ------------- |
+| following | boolean | Specifies if the source user is following the target user. |
+
+### Response Sample
+```json
+{
+  "data": {
+    "following": true
+  }
+}
+```
+</details>
