@@ -83,7 +83,7 @@ Requires delegated authentication.
 
 <b>POST /user/admin-api/create</b>
 
-### Request Body Array Element Structure
+### Request Body (Array Skeleton)
 
 | Parameter        | Type   | Description                                                                                          | Required / Optional |
 | ---------------- | ------ | ---------------------------------------------------------------------------------------------------- | ------------------- |
@@ -1411,6 +1411,151 @@ NA
 | Parameter | Type    | Description |
 | --------- | ------- | ----------- |
 | ok        | integer | 0 or 1      |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Verify Email</h2>
+<br/>
+Marks the user's account associated with the auto generated code as a verified.
+</summary>
+
+### Authentication
+
+No Authentication
+
+### Scope
+
+NA
+
+### URL
+
+<b>POST /user/verify-email</b>
+
+### Request Body
+
+| Parameter | Type   | Description            | Required / Optional |
+| --------- | ------ | ---------------------- | ------------------- |
+| code      | string | Code received in email | Required            |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "code": "xxx-yyy-zzz-111-222-333"
+  }
+]
+```
+
+### Response Parameters
+
+| Parameter | Type    |
+| --------- | ------- |
+| ok        | boolean |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Generate Password Reset Code</h2>
+<br/>
+Generate code to initiate a password reset.
+</summary>
+
+### Authentication
+
+No Authentication
+
+### Scope
+
+NA
+
+### URL
+
+<b>GET /user/code</b>
+
+### Query Parameters
+
+| Parameter | Type   | Description       | Required / Optional |
+| --------- | ------ | ----------------- | ------------------- |
+| email     | string | Email of the user | Required            |
+
+### Response Parameters
+
+| Parameter | Type    |
+| --------- | ------- |
+| ok        | boolean |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Reset Password</h2>
+<br/>
+Change the password of the user who initiated password reset in GET /user/code.
+</summary>
+
+### Authentication
+
+Requires code from email
+
+### Scope
+
+NA
+
+### URL
+
+<b>POST /user/reset-password</b>
+
+### Request Body
+
+| Parameter | Type   | Description            | Required / Optional |
+| --------- | ------ | ---------------------- | ------------------- |
+| code      | string | Code received in email | Required            |
+| password  | string | New password           | Required            |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "code": "xxx-yyy-zzz-111-222-333",
+    "password": "new_Passw0rd"
+  }
+]
+```
+
+### Response Parameters
+
+| Parameter | Type    |
+| --------- | ------- |
+| ok        | boolean |
 
 ### Response Sample
 
