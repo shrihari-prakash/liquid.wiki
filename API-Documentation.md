@@ -83,7 +83,7 @@ Requires delegated authentication.
 
 <b>POST /user/admin-api/create</b>
 
-### Request Body
+### Request Body Array Element Structure
 
 | Parameter        | Type   | Description                                                                                          | Required / Optional |
 | ---------------- | ------ | ---------------------------------------------------------------------------------------------------- | ------------------- |
@@ -1276,17 +1276,15 @@ NA
 ### Request Sample (JSON)
 
 ```json
-[
-  {
-    "username": "john_doe",
-    "firstName": "John",
-    "lastName": "Doe",
-    "phoneCountryCode": "+00",
-    "phone": "0000000000",
-    "email": "user@example.com",
-    "password": "$uper&ecurePassw0rd"
-  }
-]
+{
+  "username": "john_doe",
+  "firstName": "John",
+  "lastName": "Doe",
+  "phoneCountryCode": "+00",
+  "phone": "0000000000",
+  "email": "user@example.com",
+  "password": "$uper&ecurePassw0rd"
+}
 ```
 
 ### Response Parameters
