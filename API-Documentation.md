@@ -1305,6 +1305,57 @@ NA
 
 <details>
 <summary>
+<h2>Verify Email</h2>
+<br/>
+Marks the user's account associated with the auto generated code as a verified.
+</summary>
+
+### Authentication
+
+No Authentication
+
+### Scope
+
+NA
+
+### URL
+
+<b>POST /user/verify-email</b>
+
+### Request Body
+
+| Parameter | Type   | Description            | Required / Optional |
+| --------- | ------ | ---------------------- | ------------------- |
+| code      | string | Code received in email | Required            |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "code": "xxx-yyy-zzz-111-222-333"
+  }
+]
+```
+
+### Response Parameters
+
+| Parameter | Type    |
+| --------- | ------- |
+| ok        | boolean |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
 <h2>Login</h2>
 <br/>
 Creates a cookie session and returns user details. To be called before calling `/oauth/token`.
@@ -1411,57 +1462,6 @@ NA
 | Parameter | Type    | Description |
 | --------- | ------- | ----------- |
 | ok        | integer | 0 or 1      |
-
-### Response Sample
-
-```json
-{
-  "ok": 1
-}
-```
-
-</details>
-
-<details>
-<summary>
-<h2>Verify Email</h2>
-<br/>
-Marks the user's account associated with the auto generated code as a verified.
-</summary>
-
-### Authentication
-
-No Authentication
-
-### Scope
-
-NA
-
-### URL
-
-<b>POST /user/verify-email</b>
-
-### Request Body
-
-| Parameter | Type   | Description            | Required / Optional |
-| --------- | ------ | ---------------------- | ------------------- |
-| code      | string | Code received in email | Required            |
-
-### Request Sample (JSON)
-
-```json
-[
-  {
-    "code": "xxx-yyy-zzz-111-222-333"
-  }
-]
-```
-
-### Response Parameters
-
-| Parameter | Type    |
-| --------- | ------- |
-| ok        | boolean |
 
 ### Response Sample
 
