@@ -1257,6 +1257,9 @@ No Authentication
 
 NA
 
+### Special Instructions
+After account creation, a code is sent to the user's email which should be exchanged again in POST /user/verify-email to activate the account. APIs are accessible only after account activation. If `user.account-creation.require-email-verification` is false, accounts are automatically marked as email verified while being created.
+
 ### URL
 
 <b>POST /user/create</b>
@@ -1358,7 +1361,7 @@ NA
 <summary>
 <h2>Login</h2>
 <br/>
-Creates a cookie session and returns user details. To be called before calling `/oauth/token`.
+Creates a cookie session and returns user details. To be called before calling /oauth/token.
 </summary>
 
 ### Authentication
@@ -1487,6 +1490,9 @@ No Authentication
 ### Scope
 
 NA
+
+### Special Instructions
+A code is sent to the email sent in the request which should be exchanged to reset password.
 
 ### URL
 
