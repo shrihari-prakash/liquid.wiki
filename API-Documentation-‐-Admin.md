@@ -275,7 +275,7 @@ Requires delegated authentication.
 <summary>
 <h2>Update User Info</h2>
 <br/>
-Creates users using a given array of user details.
+Updates a user's profile details.
 </summary>
 
 ### Authentication
@@ -284,7 +284,7 @@ Requires delegated authentication.
 
 ### Scope
 
-- `admin:profile:create:write`
+- `admin:profile:write`
 - `admin:profile:sensitive:extreme:write`
 - `admin:profile:sensitive:high:write`
 - `admin:profile:sensitive:medium:write`
@@ -315,12 +315,12 @@ When editing roles, the role sent in the body should be of less priority in rank
 
 | Parameter        | Type   | Description                                                                 | Required / Optional |
 | ---------------- | ------ | --------------------------------------------------------------------------- | ------------------- |
-| target           | string | `_id` of the user.                                                          | Required            |
-| username         | string | Username for the user. Contains text, numbers and \_ and at least 8 letters | Required            |
-| firstName        | string | First name of the user.                                                     | Required            |
-| lastName         | string | Last name of the user.                                                      | Required            |
-| email            | string | Email address of the user.                                                  | Required            |
-| password         | string | Password for the user.                                                      | Required            |
+| target           | string | `_id` of the user.                                                          | Optional            |
+| username         | string | Username for the user. Contains text, numbers and \_ and at least 8 letters | Optional            |
+| firstName        | string | First name of the user.                                                     | Optional            |
+| lastName         | string | Last name of the user.                                                      | Optional            |
+| email            | string | Email address of the user.                                                  | Optional            |
+| password         | string | Password for the user.                                                      | Optional            |
 | role             | string | Role of the user.                                                           | Optional            |
 | phoneCountryCode | string | Valid country code.                                                         | Optional            |
 | phone            | string | Phone number of the user.                                                   | Optional            |

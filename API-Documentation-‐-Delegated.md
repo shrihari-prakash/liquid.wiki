@@ -3,7 +3,7 @@
 
 # Delegated / General Use APIs
 
-Usually accessible by `authorization_code` grant. Users typically have permissions to access all these APIs at the time of account creation.
+Usually accessible by `authorization_code` grant. Users typically have permissions to access all these APIs at the time of account creation. All API calls are made on behalf of the user associated with the token.
 
 <details>
 <summary>
@@ -21,6 +21,7 @@ No Authentication
 NA
 
 ### Special Instructions
+
 After account creation, a code is sent to the user's email which should be exchanged again in POST /user/verify-email to activate the account. APIs are accessible only after account activation. If `user.account-creation.require-email-verification` is false, accounts are automatically marked as email verified while being created.
 
 ### URL
@@ -255,6 +256,7 @@ No Authentication
 NA
 
 ### Special Instructions
+
 A code is sent to the email sent in the request which should be exchanged to reset password.
 
 ### URL
@@ -331,6 +333,850 @@ NA
 ```json
 {
   "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Switch to Private Account</h2>
+<br/>
+Mark a user's account as private or public.
+</summary>
+
+### Authentication
+
+Requires delegated authentication
+
+### Scope
+
+`delegated:profile:write`
+
+### URL
+
+<b>POST /user/private</b>
+
+### Request Body
+
+| Parameter | Type    | Description     | Required / Optional |
+| --------- | ------- | --------------- | ------------------- |
+| state     | boolean | Private status. | Required            |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "state": true
+  }
+]
+```
+
+### Response Parameters
+
+| Parameter | Type    |
+| --------- | ------- |
+| ok        | boolean |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Get Current User Details</h2>
+<br/>
+Get information about the current user.
+</summary>
+
+### Authentication
+
+Requires delegated authentication.
+
+### Scope
+
+`delegated:profile:read`
+
+### URL
+
+<b>GET /user/me</b>
+
+### Response Data Parameters
+
+| Parameter | Type   | Description              |
+| --------- | ------ | ------------------------ |
+| user      | object | User information object. |
+
+### Response Sample
+
+```json
+{
+  "ok": 1,
+  "data": {
+    "user": [
+      {
+        "_id": "0000000000000",
+        "firstName": "John",
+        "middleName": null,
+        "lastName": "Doe",
+        "gender": "male",
+        "username": "john_doe",
+        "role": "user",
+        "bio": "Grab a straw, because you suck.",
+        "designation": "Software Engineer",
+        "profilePictureUrl": "https://image.com/url",
+        "pronouns": "he/him",
+        "verified": true,
+        "verifiedDate": "2023-09-09T13:45:52.505Z",
+        "customLink": "https://custom.link",
+        "followingCount": 250,
+        "followerCount": 1058,
+        "isPrivate": true,
+        "isSubscribed": true,
+        "subscriptionTier": "basic",
+        "subscriptionExpiry": "2023-09-09T13:45:52.505Z",
+        "isBanned": false,
+        "isRestricted": false,
+        "email": "john.doe@example.com",
+        "phone": "0000000000"
+      }
+    ]
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Update User Info</h2>
+<br/>
+Updates the user's profile details.
+</summary>
+
+### Authentication
+
+Requires delegated authentication.
+
+### Scope
+
+- `admin:profile:write`
+
+### Before You Start
+
+Adjust the editable fields for the system using option `user.profile.editable-fields`.
+
+### URL
+
+<b>PATCH /user/me</b>
+
+### Request Body
+
+| Parameter        | Type   | Description                                                                 | Required / Optional |
+| ---------------- | ------ | --------------------------------------------------------------------------- | ------------------- |
+| target           | string | `_id` of the user.                                                          | Optional            |
+| username         | string | Username for the user. Contains text, numbers and \_ and at least 8 letters | Optional            |
+| firstName        | string | First name of the user.                                                     | Optional            |
+| lastName         | string | Last name of the user.                                                      | Optional            |
+| email            | string | Email address of the user.                                                  | Optional            |
+| password         | string | Password for the user.                                                      | Optional            |
+| role             | string | Role of the user.                                                           | Optional            |
+| phoneCountryCode | string | Valid country code.                                                         | Optional            |
+| phone            | string | Phone number of the user.                                                   | Optional            |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "username": "john_doe",
+    "firstName": "John",
+    "lastName": "Doe",
+    "role": "user",
+    "phoneCountryCode": "+00",
+    "phone": "0000000000",
+    "email": "user@example.com",
+    "password": "$uper&ecurePassw0rd"
+  }
+]
+```
+
+### Response Parameters
+
+| Parameter | Type    | Description |
+| --------- | ------- | ----------- |
+| ok        | integer | 0 or 1      |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Get User Details by ID</h2>
+<br/>
+Get information about a user.
+</summary>
+
+### Authentication
+
+Requires delegated authentication.
+
+### Scope
+
+`delegated:profile:read`
+
+### URL
+
+<b>GET /user/:userId</b>
+
+### Response Data Parameters
+
+| Parameter | Type   | Description              |
+| --------- | ------ | ------------------------ |
+| user      | object | User information object. |
+
+### Response Sample
+
+```json
+{
+  "ok": 1,
+  "data": {
+    "user": [
+      {
+        "_id": "0000000000000",
+        "firstName": "John",
+        "middleName": null,
+        "lastName": "Doe",
+        "gender": "male",
+        "username": "john_doe",
+        "role": "user",
+        "bio": "Grab a straw, because you suck.",
+        "designation": "Software Engineer",
+        "profilePictureUrl": "https://image.com/url",
+        "pronouns": "he/him",
+        "verified": true,
+        "verifiedDate": "2023-09-09T13:45:52.505Z",
+        "customLink": "https://custom.link",
+        "followingCount": 250,
+        "followerCount": 1058,
+        "isPrivate": true,
+        "isSubscribed": true,
+        "subscriptionTier": "basic",
+        "subscriptionExpiry": "2023-09-09T13:45:52.505Z",
+        "isBanned": false,
+        "isRestricted": false,
+        "email": "john.doe@example.com",
+        "phone": "0000000000"
+      }
+    ]
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Search Users</h2>
+<br/>
+Returns a list of users for a search query
+</summary>
+
+### Authentication
+
+Requires delegated authentication.
+
+### Scope
+
+`delegated:profile:search`
+
+### URL
+
+<b>POST /user/search</b>
+
+### Request Body
+
+| Parameter | Type   | Description   | Required / Optional |
+| --------- | ------ | ------------- | ------------------- |
+| query     | string | Search query. | Required            |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "query": "rick"
+  }
+]
+```
+
+### Response Data Parameters
+
+| Parameter | Type  | Description     |
+| --------- | ----- | --------------- |
+| results   | array | Array of users. |
+
+### Response Sample
+
+```json
+{
+  "ok": 1,
+  "data": {
+    "results": [
+      {
+        "_id": "1111111111111",
+        "approved": true,
+        "source": {
+          "_id": "0000000000000",
+          "firstName": "Rick",
+          "middleName": null,
+          "lastName": "Asthley",
+          "gender": "male",
+          "username": "rick_asthley",
+          "role": "user",
+          "bio": "Grab a straw, because you suck.",
+          "designation": "Software Engineer",
+          "profilePictureUrl": "https://image.com/url",
+          "pronouns": "he/him",
+          "verified": true,
+          "verifiedDate": "2023-09-09T13:45:52.505Z",
+          "customLink": "https://custom.link",
+          "followingCount": 250,
+          "followerCount": 1058,
+          "isPrivate": true,
+          "isSubscribed": true,
+          "subscriptionTier": "basic",
+          "subscriptionExpiry": "2023-09-09T13:45:52.505Z",
+          "isBanned": false,
+          "isRestricted": false,
+          "email": "rick_asthley@example.com",
+          "phone": "0000000000"
+        }
+      }
+    ]
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Block</h2>
+<br/>
+Block a user
+</summary>
+
+### Authentication
+
+Requires delegated authentication
+
+### Scope
+
+`delegated:social:block:write`
+
+### URL
+
+<b>POST /user/block</b>
+
+### Request Body
+
+| Parameter | Type   | Description                   | Required / Optional |
+| --------- | ------ | ----------------------------- | ------------------- |
+| target    | string | ID of the user to be blocked. | Required            |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "target": "0000000000000"
+  }
+]
+```
+
+### Response Parameters
+
+| Parameter | Type    |
+| --------- | ------- |
+| ok        | boolean |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Unblock</h2>
+<br/>
+Unblock a user
+</summary>
+
+### Authentication
+
+Requires delegated authentication
+
+### Scope
+
+`delegated:social:block:write`
+
+### URL
+
+<b>POST /user/unblock</b>
+
+### Request Body
+
+| Parameter | Type   | Description                   | Required / Optional |
+| --------- | ------ | ----------------------------- | ------------------- |
+| target    | string | ID of the user to be blocked. | Required            |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "target": "0000000000000"
+  }
+]
+```
+
+### Response Parameters
+
+| Parameter | Type    |
+| --------- | ------- |
+| ok        | boolean |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Follow</h2>
+<br/>
+Follow a user
+</summary>
+
+### Authentication
+
+Requires delegated authentication
+
+### Scope
+
+`delegated:social:follow:write`
+
+### URL
+
+<b>POST /user/follow</b>
+
+### Request Body
+
+| Parameter | Type   | Description                    | Required / Optional |
+| --------- | ------ | ------------------------------ | ------------------- |
+| target    | string | ID of the user to be followed. | Required            |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "target": "0000000000000"
+  }
+]
+```
+
+### Response Parameters
+
+| Parameter | Type    |
+| --------- | ------- |
+| ok        | boolean |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Unfollow</h2>
+<br/>
+Unfollow a user
+</summary>
+
+### Authentication
+
+Requires delegated authentication
+
+### Scope
+
+`delegated:social:follow:write`
+
+### URL
+
+<b>POST /user/unfollow</b>
+
+### Request Body
+
+| Parameter | Type   | Description                      | Required / Optional |
+| --------- | ------ | -------------------------------- | ------------------- |
+| target    | string | ID of the user to be unfollowed. | Required            |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "target": "0000000000000"
+  }
+]
+```
+
+### Response Parameters
+
+| Parameter | Type    |
+| --------- | ------- |
+| ok        | boolean |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>My Followers</h2>
+<br/>
+Get followers of the current user.
+</summary>
+
+### Authentication
+
+Requires client authentication.
+
+### Scope
+
+`delegated:social:follow:read`
+
+### URL
+
+<b>GET /user/followers</b>
+
+### Query Parameters
+
+| Parameter | Type    | Description                                      | Required / Optional |
+| --------- | ------- | ------------------------------------------------ | ------------------- |
+| limit     | integer | Records per page.                                | Optional            |
+| offset    | integer | `_id` field of last record in the previous page. | Optional            |
+
+### Response Data Parameters
+
+| Parameter | Type  | Description                |
+| --------- | ----- | -------------------------- |
+| records   | array | Array of follower records. |
+
+### Response Sample
+
+```json
+{
+  "ok": 1,
+  "data": {
+    "records": [
+      {
+        "_id": "1111111111111",
+        "approved": true,
+        "source": {
+          "_id": "0000000000000",
+          "firstName": "Rick",
+          "middleName": null,
+          "lastName": "Asthley",
+          "gender": "male",
+          "username": "rick_asthley",
+          "role": "user",
+          "bio": "Grab a straw, because you suck.",
+          "designation": "Software Engineer",
+          "profilePictureUrl": "https://image.com/url",
+          "pronouns": "he/him",
+          "verified": true,
+          "verifiedDate": "2023-09-09T13:45:52.505Z",
+          "customLink": "https://custom.link",
+          "followingCount": 250,
+          "followerCount": 1058,
+          "isPrivate": true,
+          "isSubscribed": true,
+          "subscriptionTier": "basic",
+          "subscriptionExpiry": "2023-09-09T13:45:52.505Z",
+          "isBanned": false,
+          "isRestricted": false,
+          "email": "rick_asthley@example.com",
+          "phone": "0000000000"
+        }
+      }
+    ]
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>My Following</h2>
+<br/>
+Get the list of users that the current user is following.
+</summary>
+
+### Authentication
+
+Requires delegated authentication.
+
+### Scope
+
+`delegated:social:follow:read`
+
+### URL
+
+<b>GET /user/following</b>
+
+### Query Parameters
+
+| Parameter | Type    | Description                                      | Required / Optional |
+| --------- | ------- | ------------------------------------------------ | ------------------- |
+| limit     | integer | Records per page.                                | Optional            |
+| offset    | integer | `_id` field of last record in the previous page. | Optional            |
+
+### Response Data Parameters
+
+| Parameter | Type  | Description     |
+| --------- | ----- | --------------- |
+| records   | array | Array of users. |
+
+### Response Sample
+
+```json
+{
+  "ok": 1,
+  "data": {
+    "records": [
+      {
+        "_id": "1111111111111",
+        "approved": true,
+        "target": {
+          "_id": "0000000000000",
+          "firstName": "Rick",
+          "middleName": null,
+          "lastName": "Asthley",
+          "gender": "male",
+          "username": "rick_asthley",
+          "role": "user",
+          "bio": "Grab a straw, because you suck.",
+          "designation": "Software Engineer",
+          "profilePictureUrl": "https://image.com/url",
+          "pronouns": "he/him",
+          "verified": true,
+          "verifiedDate": "2023-09-09T13:45:52.505Z",
+          "customLink": "https://custom.link",
+          "followingCount": 250,
+          "followerCount": 1058,
+          "isPrivate": true,
+          "isSubscribed": true,
+          "subscriptionTier": "basic",
+          "subscriptionExpiry": "2023-09-09T13:45:52.505Z",
+          "isBanned": false,
+          "isRestricted": false,
+          "email": "rick_asthley@example.com",
+          "phone": "0000000000"
+        }
+      }
+    ]
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>User Followers</h2>
+<br/>
+Get followers of a user.
+</summary>
+
+### Authentication
+
+Requires client authentication.
+
+### Scope
+
+`delegated:social:follow:read`
+
+### URL
+
+<b>GET /user/:userId/followers</b>
+
+### Query Parameters
+
+| Parameter | Type    | Description                                      | Required / Optional |
+| --------- | ------- | ------------------------------------------------ | ------------------- |
+| limit     | integer | Records per page.                                | Optional            |
+| offset    | integer | `_id` field of last record in the previous page. | Optional            |
+
+### Response Data Parameters
+
+| Parameter | Type  | Description                |
+| --------- | ----- | -------------------------- |
+| records   | array | Array of follower records. |
+
+### Response Sample
+
+```json
+{
+  "ok": 1,
+  "data": {
+    "records": [
+      {
+        "_id": "1111111111111",
+        "approved": true,
+        "source": {
+          "_id": "0000000000000",
+          "firstName": "Rick",
+          "middleName": null,
+          "lastName": "Asthley",
+          "gender": "male",
+          "username": "rick_asthley",
+          "role": "user",
+          "bio": "Grab a straw, because you suck.",
+          "designation": "Software Engineer",
+          "profilePictureUrl": "https://image.com/url",
+          "pronouns": "he/him",
+          "verified": true,
+          "verifiedDate": "2023-09-09T13:45:52.505Z",
+          "customLink": "https://custom.link",
+          "followingCount": 250,
+          "followerCount": 1058,
+          "isPrivate": true,
+          "isSubscribed": true,
+          "subscriptionTier": "basic",
+          "subscriptionExpiry": "2023-09-09T13:45:52.505Z",
+          "isBanned": false,
+          "isRestricted": false,
+          "email": "rick_asthley@example.com",
+          "phone": "0000000000"
+        }
+      }
+    ]
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>User Following</h2>
+<br/>
+Get the list of users that a user is following.
+</summary>
+
+### Authentication
+
+Requires client authentication.
+
+### Scope
+
+`delegated:social:follow:read`
+
+### URL
+
+<b>GET /user/:userId/following</b>
+
+### Query Parameters
+
+| Parameter | Type    | Description                                      | Required / Optional |
+| --------- | ------- | ------------------------------------------------ | ------------------- |
+| limit     | integer | Records per page.                                | Optional            |
+| offset    | integer | `_id` field of last record in the previous page. | Optional            |
+
+### Response Data Parameters
+
+| Parameter | Type  | Description     |
+| --------- | ----- | --------------- |
+| records   | array | Array of users. |
+
+### Response Sample
+
+```json
+{
+  "ok": 1,
+  "data": {
+    "records": [
+      {
+        "_id": "1111111111111",
+        "approved": true,
+        "target": {
+          "_id": "0000000000000",
+          "firstName": "Rick",
+          "middleName": null,
+          "lastName": "Asthley",
+          "gender": "male",
+          "username": "rick_asthley",
+          "role": "user",
+          "bio": "Grab a straw, because you suck.",
+          "designation": "Software Engineer",
+          "profilePictureUrl": "https://image.com/url",
+          "pronouns": "he/him",
+          "verified": true,
+          "verifiedDate": "2023-09-09T13:45:52.505Z",
+          "customLink": "https://custom.link",
+          "followingCount": 250,
+          "followerCount": 1058,
+          "isPrivate": true,
+          "isSubscribed": true,
+          "subscriptionTier": "basic",
+          "subscriptionExpiry": "2023-09-09T13:45:52.505Z",
+          "isBanned": false,
+          "isRestricted": false,
+          "email": "rick_asthley@example.com",
+          "phone": "0000000000"
+        }
+      }
+    ]
+  }
 }
 ```
 
