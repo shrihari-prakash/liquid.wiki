@@ -494,18 +494,16 @@ Adjust the editable fields for the system using option `user.profile.editable-fi
 ### Request Sample (JSON)
 
 ```json
-[
-  {
-    "username": "john_doe",
-    "firstName": "John",
-    "lastName": "Doe",
-    "role": "user",
-    "phoneCountryCode": "+00",
-    "phone": "0000000000",
-    "email": "user@example.com",
-    "password": "$uper&ecurePassw0rd"
-  }
-]
+{
+  "username": "john_doe",
+  "firstName": "John",
+  "lastName": "Doe",
+  "role": "user",
+  "phoneCountryCode": "+00",
+  "phone": "0000000000",
+  "email": "user@example.com",
+  "password": "$uper&ecurePassw0rd"
+}
 ```
 
 ### Response Parameters
@@ -617,11 +615,9 @@ Requires delegated authentication.
 ### Request Sample (JSON)
 
 ```json
-[
-  {
-    "query": "rick"
-  }
-]
+{
+  "query": "rick"
+}
 ```
 
 ### Response Data Parameters
@@ -702,11 +698,9 @@ Requires delegated authentication
 ### Request Sample (JSON)
 
 ```json
-[
-  {
-    "target": "0000000000000"
-  }
-]
+{
+  "target": "0000000000000"
+}
 ```
 
 ### Response Parameters
@@ -753,11 +747,9 @@ Requires delegated authentication
 ### Request Sample (JSON)
 
 ```json
-[
-  {
-    "target": "0000000000000"
-  }
-]
+{
+  "target": "0000000000000"
+}
 ```
 
 ### Response Parameters
@@ -804,11 +796,9 @@ Requires delegated authentication
 ### Request Sample (JSON)
 
 ```json
-[
-  {
-    "target": "0000000000000"
-  }
-]
+{
+  "target": "0000000000000"
+}
 ```
 
 ### Response Parameters
@@ -855,11 +845,9 @@ Requires delegated authentication
 ### Request Sample (JSON)
 
 ```json
-[
-  {
-    "target": "0000000000000"
-  }
-]
+{
+  "target": "0000000000000"
+}
 ```
 
 ### Response Parameters
