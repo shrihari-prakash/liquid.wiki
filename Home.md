@@ -55,6 +55,7 @@ SYSTEM_APP_NAME=My App
 SYSTEM_STATIC_APP_CONFIG_ABSOLUTE_PATH=/environment/app-config.json
 CAN_RESET_PASSWORD=false
 USER_ACCOUNT_CREATION_REQUIRE_EMAIL_VERIFICATION=false
+SYSTEM_EMAIL_ADAPTER=print # Change to `sendgrid` in production
 ```
 
 ### Frontend
