@@ -1361,7 +1361,7 @@ By default, the max size of the profile picture is set to 500KB. This can be cha
 
 | Parameter       | Type | Description | Required / Optional |
 | --------------- | ---- | ----------- | ------------------- |
-| profile-picture | file | A PNG file. | Required            |
+| profilePicture | file | A PNG file. | Required            |
 
 ### Request Sample (JSON)
 
