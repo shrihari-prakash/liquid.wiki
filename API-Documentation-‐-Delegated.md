@@ -1,6 +1,3 @@
-> **Note**
-> This page is still work in progress.
-
 # Delegated / General Use APIs
 
 Usually accessible by `authorization_code` grant. Users typically have permissions to access all these APIs at the time of account creation. All API calls are made on behalf of the user associated with the token.
@@ -875,7 +872,7 @@ Get followers of the current user.
 
 ### Authentication
 
-Requires client authentication.
+Requires delegated authentication.
 
 ### Scope
 
@@ -937,6 +934,124 @@ Requires client authentication.
       }
     ]
   }
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>My Follow Requests</h2>
+<br/>
+Get the list of users that have requested to follow the current user.
+</summary>
+
+### Authentication
+
+Requires delegated authentication.
+
+### Scope
+
+`delegated:social:follow:read`
+
+### URL
+
+<b>GET /user/follow-requests</b>
+
+### Response Data Parameters
+
+| Parameter | Type  | Description                      |
+| --------- | ----- | -------------------------------- |
+| records   | array | Array of follow request records. |
+
+### Response Sample
+
+```json
+{
+  "ok": 1,
+  "data": {
+    "records": [
+      {
+        "_id": "1111111111111",
+        "approved": true,
+        "source": {
+          "_id": "0000000000000",
+          "firstName": "Rick",
+          "middleName": null,
+          "lastName": "Asthley",
+          "gender": "male",
+          "username": "rick_asthley",
+          "role": "user",
+          "bio": "Grab a straw, because you suck.",
+          "designation": "Software Engineer",
+          "profilePictureUrl": "https://image.com/url",
+          "pronouns": "he/him",
+          "verified": true,
+          "verifiedDate": "2023-09-09T13:45:52.505Z",
+          "customLink": "https://custom.link",
+          "followingCount": 250,
+          "followerCount": 1058,
+          "isPrivate": true,
+          "isSubscribed": true,
+          "subscriptionTier": "basic",
+          "subscriptionExpiry": "2023-09-09T13:45:52.505Z",
+          "isBanned": false,
+          "isRestricted": false,
+          "email": "rick_asthley@example.com",
+          "phone": "0000000000"
+        }
+      }
+    ]
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Accept Follow Request</h2>
+<br/>
+Accept a follow request by ID.
+</summary>
+
+### Authentication
+
+Requires delegated authentication
+
+### Scope
+
+`delegated:social:follow:write`
+
+### URL
+
+<b>POST /user/accept-follow-request</b>
+
+### Request Body
+
+| Parameter | Type   | Description             | Required / Optional |
+| --------- | ------ | ----------------------- | ------------------- |
+| target    | string | ID of the follow entry. | Required            |
+
+### Request Sample (JSON)
+
+```json
+{
+  "request": "0000000000000"
+}
+```
+
+### Response Parameters
+
+| Parameter | Type    |
+| --------- | ------- |
+| ok        | boolean |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
 }
 ```
 
@@ -1027,7 +1142,7 @@ Get followers of a user.
 
 ### Authentication
 
-Requires client authentication.
+Requires delegated authentication.
 
 ### Scope
 
@@ -1103,7 +1218,7 @@ Get the list of users that a user is following.
 
 ### Authentication
 
-Requires client authentication.
+Requires delegated authentication.
 
 ### Scope
 
@@ -1165,6 +1280,146 @@ Requires client authentication.
       }
     ]
   }
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Delete Follower/Following</h2>
+<br/>
+Delete a follow entry by ID.
+</summary>
+
+### Authentication
+
+Requires delegated authentication
+
+### Scope
+
+`delegated:social:follow:write`
+
+### URL
+
+<b>DELETE /user/follow-entry</b>
+
+### Request Body
+
+| Parameter | Type   | Description             | Required / Optional |
+| --------- | ------ | ----------------------- | ------------------- |
+| entry     | string | ID of the follow entry. | Required            |
+
+### Request Sample (JSON)
+
+```json
+{
+  "target": "0000000000000"
+}
+```
+
+### Response Parameters
+
+| Parameter | Type    |
+| --------- | ------- |
+| ok        | boolean |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Set Profile Picture</h2>
+<br/>
+Sets profile picture of a user.
+</summary>
+
+### Authentication
+
+Requires delegated authentication
+
+### Scope
+
+`delegated:profile:write`
+
+### URL
+
+<b>PATCH /user/profile-picture</b>
+
+### Request Body
+
+| Parameter       | Type | Description | Required / Optional |
+| --------------- | ---- | ----------- | ------------------- |
+| profile-picture | file | A PNG file. | Required            |
+
+### Request Sample (JSON)
+
+```json
+{
+  "profile-picture": /<binary>/
+}
+```
+
+### Response Data Parameters
+
+| Parameter | Type   |
+| --------- | ------ |
+| signedUrl | string |
+
+### Response Sample
+
+```json
+{
+  "ok": 1,
+  "data": {
+    "signedUrl": "https://profile-picture.url"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Remove Profile Picture</h2>
+<br/>
+Deletes profile picture of a user.
+</summary>
+
+### Authentication
+
+Requires delegated authentication
+
+### Scope
+
+`delegated:profile:write`
+
+### URL
+
+<b>PATCH /user/profile-picture</b>
+
+### Request Body
+
+NA
+
+### Response Parameters
+
+| Parameter | Type    |
+| --------- | ------- |
+| ok        | boolean |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
 }
 ```
 
