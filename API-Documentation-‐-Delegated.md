@@ -1403,7 +1403,7 @@ Requires delegated authentication
 
 ### URL
 
-<b>PATCH /user/profile-picture</b>
+<b>DELETE /user/profile-picture</b>
 
 ### Request Body
 
