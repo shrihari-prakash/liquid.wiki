@@ -1401,6 +1401,10 @@ Requires delegated authentication
 
 `delegated:profile:write`
 
+### Special Instructions
+
+By default, the max size of the profile picture is set to 500KB. This can be changed by changing the option `user.profile-picture.max-file-size`. The size of the file should be provided in bytes.
+
 ### URL
 
 <b>DELETE /user/profile-picture</b>
