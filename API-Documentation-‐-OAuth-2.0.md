@@ -148,7 +148,8 @@ Get an authorization code after login.
 
 ## Before You Start
 
-You can adjust the validity of the authorization code by changing the option `oauth.authorization-code-lifetime` to the intended number of seconds. By default, the validity is 5 minutes.
+- If you're using Liquid's built in login and signup UI, you will never need to access this API.
+- You can adjust the validity of the authorization code by changing the option `oauth.authorization-code-lifetime` to the intended number of seconds. By default, the validity is 5 minutes.
 
 ### URL
 
@@ -190,7 +191,6 @@ Exchange authorization code for an access token.
 
 ## Before You Start
 
-- If you're using Liquid's built in login and signup UI, you will never need to access this API.
 - You can adjust the validity of the access token by changing the option `oauth.access-token-lifetime` to the intended number of seconds. By default, the validity is 1 hour.
 - You can adjust the validity of the refresh token by changing the option `oauth.refresh-token-lifetime` to the intended number of seconds. By default, the validity is 15 days.
 
