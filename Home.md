@@ -8,7 +8,7 @@ Think of Liquid like integrating a readymade authentication and user management 
 
 There are a few dependencies for Liquid to run as intented.
 
-First of all, you need **MongoDB** and **Redis** instances running. Redis is not absolutely required, but it is highly recommended that you have it. You can disable Redis by disabling the option `privilege.can-use-cache`, but again, it is not recommended. 
+First of all, you need **MongoDB** and **Redis** instances running. Redis is not absolutely required, but it is highly recommended that you have it. You can disable Redis by disabling the option `privilege.can-use-cache`, but again, it is not recommended.
 
 Secondly, you need a **SendGrid** account, because this is how Liquid sends emails to verify user accounts and reset account passwords. If you do not have a SendGrid account right away, you can disable SendGrid usage by disabling the following options: `user.account-creation.require-email-verification` (backend & frontend), `privilege.can-reset-password` (frontend). As you might have noticed, this will bypass email verifications when users are signing up and will also disable the forgot password button. Disabling these can be useful for development purposes.
 
@@ -16,25 +16,25 @@ Secondly, you need a **SendGrid** account, because this is how Liquid sends emai
 
 Almost everything is **optional** except MongoDB.
 
-| Dependency                  | Optional | Used by Default | Related Options                                                                                            | Disable Recommended? |
-| --------------------------- | -------- | --------------- | ---------------------------------------------------------------------------------------------------------- | -------------------- |
-| MongoDB                     | No       | Yes             | mongo-db.connection-string                                                                                 | No                   |
-| Redis                       | Yes      | Yes             | privilege.can-use-cache, redis.\*                                                                          | No                   |
+| Dependency                  | Optional | Used by Default | Related Options                                                                                                             | Disable Recommended? |
+| --------------------------- | -------- | --------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| MongoDB                     | No       | Yes             | mongo-db.connection-string                                                                                                  | No                   |
+| Redis                       | Yes      | Yes             | privilege.can-use-cache, redis.\*                                                                                           | No                   |
 | SendGrid                    | Yes      | Yes             | user.account-creation.require-email-verification (backend & frontend), privilege.can-reset-password (frontend), sendgrid.\* | No                   |
-| AWS S3 (or) S3 like storage | Yes      | No              | privilege.can-use-profile-picture-apis, s3.\*                                                              | Yes                  |
-| RabbitMQ                    | Yes      | No              | privilege.can-use-push-events, privilege.can-use-rabbitmq, rabbitmq.\*                                     | Yes                  |
-
+| AWS S3 (or) S3 like storage | Yes      | No              | privilege.can-use-profile-picture-apis, s3.\*                                                                               | Yes                  |
+| RabbitMQ                    | Yes      | No              | privilege.can-use-push-events, privilege.can-use-rabbitmq, rabbitmq.\*                                                      | Yes                  |
 
 ## The basics
 
 There are a few configuration files required for liquid to function:
+
 1. **app-config.json**: The frontend configuration file. This controls everything that the user sees in pages like login, signup, etc. Heavily used for cosmetic changes, but also controls enabling and disabling certain features shown in forms.
 2. **.env**: The backend configuration file. This is the file where all your important liquid configurations and secrets are stored. Like MongoDB URL, Redis credentials, what features to enable in the system, etc.
 3. **scope-extensions.json**: The scopes file (Optional). OAuth systems usually determine if a user is allowed to access an API by checking if they have access to the scope associated with the API. More about this later.
 
 ## Editing Liquid configurations
 
-Although there is a [web app](https://liquid-om.netlify.app/) to edit your Liquid configurations, when you want to have fine grain control over your options, manually editing the configuration is your best bet. 
+Although there is a [web app](https://liquid-om.netlify.app/) to edit your Liquid configurations, when you want to have fine grain control over your options, manually editing the configuration is your best bet.
 
 ### Backend
 
@@ -67,6 +67,7 @@ All the available options are listed in [this file](https://github.com/shrihari-
 When you want to configure an option, you would copy the `name` field of the option and set it in app-config.json.
 
 Here's a sample `app-config.json` file:
+
 ```json
 {
   "oauth.client-id": "application_client",
@@ -86,12 +87,11 @@ Now that we have our configuration files ready, let's boot up liquid with them.
 ```json
 {
   "id": "application_client",
-  "grants": [
-    "client_credentials",
-    "authorization_code",
-    "refresh_token"
+  "grants": ["client_credentials", "authorization_code", "refresh_token"],
+  "redirectUris": [
+    "{{frontend-redirect-uri-1}}",
+    "{{frontend-redirect-uri-2}}"
   ],
-  "redirectUris": ["{{frontend-redirect-uri-1}}", "{{frontend-redirect-uri-2}}"],
   "secret": "super-secure-client-secret",
   "role": "internal_client",
   "scope": ["*"],
@@ -103,16 +103,21 @@ Now that we have our configuration files ready, let's boot up liquid with them.
 4. Have your backend configurations ready in the file **`.env`** (preferably put it on the same folder as your app-config.json).
 5. Now open terminal in the folder that contains your `app-config.json` and `.env`.
 6. If you are on Windows, run:
+
 ```bash
 docker run -p 2000:2000 -v "%cd%":/environment --env-file .env --name liquid -itd shrihariprakash/liquid:latest
-````
+```
+
 7. If you are on Linux, run
+
 ```bash
 docker run -p 2000:2000 -v "$(pwd)":/environment --env-file .env --name liquid -itd shrihariprakash/liquid:latest
 ```
+
 8. Alternatively, you can use docker compose for easy restarts:
+
 ```yaml
-version: '3'
+version: "3"
 services:
   liquid:
     image: shrihariprakash/liquid:latest
@@ -123,8 +128,8 @@ services:
       - .:/environment # Replace . with the folder that contains app-config.json and .env
     env_file:
       - .env
-
 ```
+
 9. All done ✨, navigating to `host-machine:2000` should render login page. All the APIs are ready to be called from your other services. If the rest of your project is running on Node, you can use the [Liquid Node Connector](https://www.npmjs.com/package/liquid-node-connector) to authenticate users connecting to your service and also to get client tokens to interact with Liquid client APIs. [Click here for Swagger](https://shrihari-prakash.github.io/liquid-docs). Also see Sign Up and Login section in the bottom of this document to find how to handle redirects from your app for authentication.
 
 ## First time setup
@@ -159,4 +164,4 @@ This would give you full access to the system.
 
 ## API Documentation
 
-In development environment, swagger is available at http://localhost:2000/docs. This has the documentation for all the additional functionalities that the service offers apart from OAuth. For OAuth itself, any regular OAuth documentation should work with this. OAuth related functionalities are available at `/oauth`.
+Get started with the APIs [here](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation)
