@@ -9,6 +9,10 @@
 Exchange your client ID and secret for an access token.
 </summary>
 
+## Before You Start
+
+You can adjust the validity of the access token by changing the option `oauth.access-token-lifetime` to the intended number of seconds. By default, the validity is 1 hour.
+
 ### URL
 
 <b>POST /oauth/token</b>
@@ -142,6 +146,10 @@ For more information, see [Understanding Access Control and Integrating with Oth
 Get an authorization code after login.
 </summary>
 
+## Before You Start
+
+You can adjust the validity of the authorization code by changing the option `oauth.authorization-code-lifetime` to the intended number of seconds. By default, the validity is 5 minutes.
+
 ### URL
 
 <b>POST /oauth/token</b>
@@ -179,6 +187,11 @@ A redirect to your callback URL with `code` and `state` as URL parameters.
 <br/>
 Exchange authorization code for an access token.
 </summary>
+
+## Before You Start
+
+- You can adjust the validity of the access token by changing the option `oauth.access-token-lifetime` to the intended number of seconds. By default, the validity is 1 hour.
+- You can adjust the validity of the refresh token by changing the option `oauth.refresh-token-lifetime` to the intended number of seconds. By default, the validity is 15 days.
 
 ### URL
 
