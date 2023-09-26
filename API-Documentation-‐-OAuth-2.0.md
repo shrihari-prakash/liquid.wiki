@@ -1,10 +1,12 @@
+> > Note: All standard OAuth APIs use sake_case for both request and responses to align with the OAuth 2.0 specification. The introspect API is specific to Liquid which alone uses a camelCase.
+
 # Client Authentication
 
 <details>
 <summary>
-<h2 style="margin: 0">Client Credentials</h2>
+<h2 style="margin: 0">Access Token</h2>
 <br/>
-Exchange your client ID and secret to get an access token.
+Exchange your client ID and secret for an access token.
 </summary>
 
 ### URL
@@ -53,10 +55,16 @@ Exchange your client ID and secret to get an access token.
 
 <details>
 <summary>
-<h2 style="margin: 0">Introspect</h2>
+<h2 style="margin: 0">Introspect [Non-Standard OAuth API]</h2>
 <br/>
-Verify the token sent from your frontend to your microservices. This is the token that will be acquired by authorization code grant.
+Verify delegated tokens.
 </summary>
+
+### Before You Start
+
+Any other microservice in your application apart from Liquid that need to use authentication will use this API. For instance, let's say a chat service in your system needs to verify the user is infact authenticated to access your application, This API would return a user information after verifying the authenticity of the token with information like the scopes allowed for the token. Using all this information, you can choose to allow or disallow access to your chat API.
+
+For microservices running on node, use the [Liquid Node Connector](https://www.npmjs.com/package/liquid-node-connector). This will already use introspect API under the hood and makes your integration much easier.
 
 ### URL
 
@@ -64,15 +72,15 @@ Verify the token sent from your frontend to your microservices. This is the toke
 
 ### Request Body (Form Data)
 
-| Parameter | Type   | Description                            | Required / Optional |
-| --------- | ------ | -------------------------------------- | ------------------- |
-| token     | string | Token of the user to be authenticated. | Required            |
+| Parameter | Type   | Description                                                                        | Required / Optional |
+| --------- | ------ | ---------------------------------------------------------------------------------- | ------------------- |
+| token     | string | Token of the user to be authenticated. (Acquired using `authorization code` grant) | Required            |
 
 ### Request Sample (JSON)
 
 ```json
 {
-  "token": "the_token"
+  "token": "7eb2b49801f4ff3bbce93531dcf559c75504013cc0d7c2d03c49a529dedf4d72"
 }
 ```
 
@@ -89,11 +97,11 @@ Verify the token sent from your frontend to your microservices. This is the toke
   "ok": 1,
   "data": {
     "tokenInfo": {
-      "accessToken": "the_token",
+      "accessToken": "7eb2b49801f4ff3bbce93531dcf559c75504013cc0d7c2d03c49a529dedf4d72",
       "accessTokenExpiresAt": "2023-09-26T18:54:14.821Z",
       "scope": "delegated:all,admin:all",
       "user": {
-        "_id": "0000000000000",
+        "_id": "507f1f77bcf86cd799439011",
         "username": "john_doe",
         "firstName": "John",
         "lastName": "Doe",
@@ -127,7 +135,45 @@ Verify the token sent from your frontend to your microservices. This is the toke
 
 <details>
 <summary>
-<h2 style="margin: 0">Delegated Access Token</h2>
+<h2 style="margin: 0">Get Authorization Code</h2>
+<br/>
+Get an authorization code after login.
+</summary>
+
+### URL
+
+<b>POST /oauth/token</b>
+
+### Request Body (Form Data)
+
+| Parameter     | Type   | Description                     | Required / Optional |
+| ------------- | ------ | ------------------------------- | ------------------- |
+| response_type | string | Set to `code`                   | Required            |
+| client_id     | string | Your client ID.                 | Required            |
+| redirect_uri  | string | An authorized redirect URI.     | Required            |
+| scope         | string | Comma separated list of scopes. | Required            |
+
+### Request Sample (JSON)
+
+```json
+{
+  "response_type": "code",
+  "client_id": "application_client",
+  "code": "the_code",
+  "redirect_uri": "https://my-redirect.uri/path",
+  "scope": "delegated:all"
+}
+```
+
+### Response
+
+A redirect to your callback URL with `code` and `state` as URL parameters.
+
+</details>
+
+<details>
+<summary>
+<h2 style="margin: 0">Access Token (From Authorization Code)</h2>
 <br/>
 Exchange authorization code for an access token.
 </summary>
@@ -140,7 +186,7 @@ Exchange authorization code for an access token.
 
 | Parameter    | Type   | Description                     | Required / Optional |
 | ------------ | ------ | ------------------------------- | ------------------- |
-| grant_type   | string | Set to "authorization_code"     | Required            |
+| grant_type   | string | Set to `authorization_code`     | Required            |
 | code         | string | Your authorization code         | Required            |
 | client_id    | string | Your client ID.                 | Required            |
 | redirect_uri | string | An authorized redirect URI.     | Required            |
@@ -182,7 +228,7 @@ Exchange authorization code for an access token.
 
 <details>
 <summary>
-<h2 style="margin: 0">Refresh Token</h2>
+<h2 style="margin: 0">Access Token (From Refresh Token)</h2>
 <br/>
 Exchange a refresh token to get an access token.
 </summary>
@@ -195,7 +241,7 @@ Exchange a refresh token to get an access token.
 
 | Parameter     | Type   | Description             | Required / Optional |
 | ------------- | ------ | ----------------------- | ------------------- |
-| grant_type    | string | Set to "refresh_token". | Required            |
+| grant_type    | string | Set to `refresh_token`. | Required            |
 | refresh_token | string | The refresh token.      | Required            |
 | client_id     | string | Your client ID.         | Required            |
 
@@ -205,7 +251,7 @@ Exchange a refresh token to get an access token.
 {
   "grant_type": "refresh_token",
   "client_id": "application_client",
-  "refresh_token": "the_token"
+  "refresh_token": "7eb2b49801f4ff3bbce93531dcf559c75504013cc0d7c2d03c49a529dedf4d72"
 }
 ```
 
