@@ -1,3 +1,4 @@
 * [API Documentation (Delegated)](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-‐-Delegated): Usually used from your frontend applications with `authorization_code` grant.
 * [API Documentation (Admin)](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-‐-Admin): Should also be used with `authorization_code` grant, but with special scopes assigned to the user.
 * [API Documentation (Client)](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-‐-Client): Used with `client_credentials` by from other microservices in your system.
+* [API Documentation (OAuth)](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-%E2%80%90-OAuth-2.0)
