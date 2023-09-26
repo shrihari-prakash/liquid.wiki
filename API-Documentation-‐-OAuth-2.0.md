@@ -162,6 +162,7 @@ Get an authorization code after login.
 | response_type | string | Set to `code`                   | Required            |
 | client_id     | string | Your client ID.                 | Required            |
 | redirect_uri  | string | An authorized redirect URI.     | Required            |
+| state         | string | Application state.              | Required            |
 | scope         | string | Comma separated list of scopes. | Required            |
 
 ### Request Sample (JSON)
