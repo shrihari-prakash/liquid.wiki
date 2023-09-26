@@ -49,9 +49,11 @@ Exchange your client ID and secret to get an access token.
 }
 ```
 
+</details>
+
 <details>
 <summary>
-<h2 style="margin: 0">Client Credentials</h2>
+<h2 style="margin: 0">Introspect</h2>
 <br/>
 Verify the token sent from your frontend to your microservices. This is the token that will be acquired by authorization code grant.
 </summary>
@@ -119,6 +121,8 @@ Verify the token sent from your frontend to your microservices. This is the toke
 }
 ```
 
+</details>
+
 # Delegated Authentication
 
 <details>
@@ -174,6 +178,8 @@ Exchange authorization code for an access token.
 }
 ```
 
+</details>
+
 <details>
 <summary>
 <h2 style="margin: 0">Refresh Token</h2>
@@ -222,3 +228,5 @@ Exchange a refresh token to get an access token.
   "refresh_token": "95068fcd6ed814ebd14981903c280dce0ff86bc794c1121cc1b10be4fd588c7a"
 }
 ```
+
+</details>
