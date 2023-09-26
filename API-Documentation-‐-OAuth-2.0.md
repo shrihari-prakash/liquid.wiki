@@ -173,6 +173,7 @@ Get an authorization code after login.
   "client_id": "application_client",
   "code": "the_code",
   "redirect_uri": "https://my-redirect.uri/path",
+  "state": "xxx-yyy-zzz"
   "scope": "delegated:all"
 }
 ```
