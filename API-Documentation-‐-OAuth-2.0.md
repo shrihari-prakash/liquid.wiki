@@ -66,6 +66,8 @@ Any other microservice in your application apart from Liquid that need to use au
 
 For microservices running on node, use the [Liquid Node Connector](https://www.npmjs.com/package/liquid-node-connector). This will already use introspect API under the hood and makes your integration much easier.
 
+For more information, see [Understanding Access Control and Integrating with Other Microservices](https://github.com/shrihari-prakash/liquid/wiki/Understanding-Access-Control-and-Integrating-with-Other-Microservices)
+
 ### URL
 
 <b>POST /oauth/token/introspect</b>
