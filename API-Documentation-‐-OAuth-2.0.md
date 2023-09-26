@@ -148,7 +148,7 @@ Get an authorization code after login.
 
 ## Before You Start
 
-- If you're using Liquid's built in login and signup UI, you will never need to access this API.
+- If you're using Liquid's built in login and signup UI, you will never need to access this API. Simply redirect to `/login` with the required params and you'll be redirected back to your application after login with the code and state.
 - You can adjust the validity of the authorization code by changing the option `oauth.authorization-code-lifetime` to the intended number of seconds. By default, the validity is 5 minutes.
 
 ### URL
