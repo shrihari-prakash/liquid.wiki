@@ -10,7 +10,7 @@ To make Liquid production ready, there are a few recommended configurations to b
 6. Set `privilege.can-reset-password` to true.
 7. Set `system.email-adapter` to `sendgrid`.
 8. Set `sendgrid.api-key` to your SendGrid API key.
-9. Set `sendgrid.outbound-email-address` to the email address that you intend to send emails to users from.
+9. Set `email.outbound-address` to the email address that you intend to send emails to users from.
 10. Set `privilege.can-use-cache` to true.
 11. Set options `redis.port`, `redis.host`, `redis.username`, `redis.password`, and `redis.db`.
 12. Configure the MongoDB URL by setting `mongo-db.connection-string`.
