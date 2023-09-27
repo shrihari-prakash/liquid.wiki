@@ -59,7 +59,7 @@ You can adjust the validity of the access token by changing the option `oauth.ac
 
 <details>
 <summary>
-<h2 style="margin: 0">Introspect [Non-Standard OAuth API]</h2>
+<h2 style="margin: 0">Introspect [Non-Standard OAuth]</h2>
 <br/>
 Verify delegated tokens.
 </summary>
