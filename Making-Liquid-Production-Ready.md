@@ -44,7 +44,11 @@ In a production setup, we recommend turning on transactions by setting the optio
 
 ## Recommended configurations for account creation
 
-To reduce the amount of spam accounts, Liquid has an IP based user account creation throttling mechanism. You can turn this on by setting `user.account-creation.enable-ip-based-throttle` to true. The window size for the throttle can be controlled by setting the option `user.account-creation.ip-based-throttle.window-size` to the desired number of seconds. For example, if you set `user.account-creation.ip-based-throttle.window-size` to 3600, Liquid will allow only one account per hour to be created from the same IP.
+To reduce the amount of spam accounts, Liquid has an IP based user account creation throttling mechanism.
+
+Use the following options to adjust this throttling:
+* Set ***user.account-creation.enable-ip-based-throttle*** to `true`. 
+* The window size for the throttle can be controlled by setting the option ***user.account-creation.ip-based-throttle.window-size*** to the desired number of seconds. For example, if you set ***user.account-creation.ip-based-throttle.window-size*** to 3600, Liquid will allow only one account per hour to be created from the same IP.
 
 ## Special Configurations for Nginx Reverse Proxy
 
