@@ -130,6 +130,69 @@ Requires delegated authentication.
 
 <details>
 <summary>
+<h2>Create Application</h2>
+<br/>
+Creates an application client.
+</summary>
+
+### Authentication
+
+Requires delegated authentication.
+
+### Scope
+
+`admin:system:client:write`
+
+### URL
+
+<b>POST /user/admin-api/client</b>
+
+### Request Body (Array Skeleton)
+
+| Parameter    | Type                                                                         | Description                              | Required / Optional |
+| ------------ | ---------------------------------------------------------------------------- | ---------------------------------------- | ------------------- |
+| id           | string                                                                       | ID of the client.                        | Required            |
+| grants       | array[enum(client_credentials, authorization_code, refresh_token, password)] | Grants allowed for the client            | Required            |
+| redirectUris | array                                                                        | Redirect URIs authorized for the client. | Required            |
+| secret       | string                                                                       | The client secret.                       | Required            |
+| role         | enum(internal_client, external_client)                                       | Role of the client.                      | Required            |
+| scope        | array                                                                        | Array of scope                           | Required            |
+| displayName  | string                                                                       | Display name of the client.              | Required            |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "id": "external_client",
+    "grants": ["client_credentials"],
+    "redirectUris": ["https://redirect.uri"],
+    "secret": "super-secure-client-secret",
+    "role": "external_client",
+    "scope": ["client:profile:read", "client:social:all"],
+    "displayName": "My External Client"
+  }
+]
+```
+
+### Response Parameters
+
+| Parameter | Type    | Description |
+| --------- | ------- | ----------- |
+| ok        | integer | 0 or 1      |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
 <h2>List Users</h2>
 <br/>
 List users in the system.
