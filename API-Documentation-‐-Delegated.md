@@ -651,6 +651,8 @@ To enable the usage of invite codes, enable option `user.account-creation.enable
 }
 ```
 
+</details>
+
 <details>
 <summary>
 <h2>Search Users</h2>
