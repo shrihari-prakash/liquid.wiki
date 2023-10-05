@@ -8,7 +8,7 @@ Think of Liquid like integrating a readymade authentication and user management 
 
 If you're looking for the most quickist and convinient way to run Liquid without installing manually the dependencies by yourself for database and cache, you can clone [this folder](https://github.com/shrihari-prakash/liquid/tree/main/quickstart) and simply run `docker-compose up`. This is useful if you want to quickly try Liquid to see if it fits your needs and for your local development.
 
-Now connect to your MongoDB instance running at `mongodb://localhost:27017` in your docker and add the following document to the `clients` collection (To do this easily, we recommend using [MongoDB Compass](https://www.mongodb.com/try/download/compass):
+Now connect to your MongoDB instance running at `mongodb://localhost:27017` in your docker and add the following document to the `clients` collection (To do this easily, we recommend using [MongoDB Compass](https://www.mongodb.com/try/download/compass)):
 
 ```json
 {
