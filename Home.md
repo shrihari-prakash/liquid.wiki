@@ -6,7 +6,25 @@ Think of Liquid like integrating a readymade authentication and user management 
 
 ## Quick Start
 
-If you're looking for the most quickist and convinient way to run Liquid without installing manually the dependencies by yourself for database and cache, you can clone [this folder](https://github.com/shrihari-prakash/liquid/tree/main/quickstart) and simply run `docker-compose up` and jump straight to [First Time Setup](#First-time-setup) section. This is useful if you want to quickly try Liquid to see if it fits your needs and for your local development.
+If you're looking for the most quickist and convinient way to run Liquid without installing manually the dependencies by yourself for database and cache, you can clone [this folder](https://github.com/shrihari-prakash/liquid/tree/main/quickstart) and simply run `docker-compose up`. This is useful if you want to quickly try Liquid to see if it fits your needs and for your local development.
+
+Now connect to your MongoDB instance running at `mongodb://localhost:27017` in your docker and add the following document to the `clients` collection (To do this easily, we recommend using [MongoDB Compass](https://www.mongodb.com/try/download/compass):
+
+```json
+{
+  "id": "application_client",
+  "grants": ["client_credentials", "authorization_code", "refresh_token"],
+  "redirectUris": [
+    "http://localhost:2000/health",
+  ],
+  "secret": "super-secure-client-secret",
+  "role": "internal_client",
+  "scope": ["*"],
+  "displayName": "Application Client"
+}
+```
+
+Now you can jump straight to [First Time Setup](#First-time-setup) section.
 
 For production usage, please read further and after the first time setup, refer to the [Prduction Guide](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready) to make your instance production ready.
 
