@@ -4,6 +4,12 @@ Liquid is a Docker-based open-source authentication server that supercharges you
 
 Think of Liquid like integrating a readymade authentication and user management server with your own codebase. You just boot up Liquid in a docker container with a few configuration files and it is all good to go.
 
+## Quick Start
+
+If you're looking for the most quickist and convinient way to run Liquid without installing manually the dependencies for database and cache, you can clone this folder and simply run `docker-compose up` and jump straight to [First Time Setup](#First-time-setup) section. This is useful if you want to quickly try Liquid to see if it fits your needs and for your local development.
+
+For production usage, please read further and after the first time setup, refer to the [Prduction Guide](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready) to make your instance production ready.
+
 ## Before you start
 
 There are a few dependencies for Liquid to run as intented.
