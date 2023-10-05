@@ -6,7 +6,7 @@ Think of Liquid like integrating a readymade authentication and user management 
 
 ## Quick Start
 
-If you're looking for the most quickist and convinient way to run Liquid without installing manually the dependencies by yourself for database and cache, you can clone this folder and simply run `docker-compose up` and jump straight to [First Time Setup](#First-time-setup) section. This is useful if you want to quickly try Liquid to see if it fits your needs and for your local development.
+If you're looking for the most quickist and convinient way to run Liquid without installing manually the dependencies by yourself for database and cache, you can clone [this folder](https://github.com/shrihari-prakash/liquid/tree/main/quickstart) and simply run `docker-compose up` and jump straight to [First Time Setup](#First-time-setup) section. This is useful if you want to quickly try Liquid to see if it fits your needs and for your local development.
 
 For production usage, please read further and after the first time setup, refer to the [Prduction Guide](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready) to make your instance production ready.
 
