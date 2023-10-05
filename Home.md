@@ -24,7 +24,7 @@ Once your `docker-compose up -d` command succeeds and the containers are running
 }
 ```
 
-Now you can jump straight to [First Time Setup](#First-time-setup) section.
+Now the Liquid UI should be accessible at http://localhost:2000. From this point, you can jump straight to [First Time Setup](#First-time-setup) section.
 
 For production usage, please read further and after the first time setup, refer to the [Prduction Guide](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready) to make your instance production ready.
 
