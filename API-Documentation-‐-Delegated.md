@@ -1100,7 +1100,7 @@ Requires delegated authentication
 
 | Parameter | Type   | Description             | Required / Optional |
 | --------- | ------ | ----------------------- | ------------------- |
-| target    | string | ID of the follow entry. | Required            |
+| request   | string | ID of the follow entry. | Required            |
 
 ### Request Sample (JSON)
 
