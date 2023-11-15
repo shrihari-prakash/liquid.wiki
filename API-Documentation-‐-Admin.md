@@ -145,7 +145,7 @@ Requires delegated authentication.
 
 ### URL
 
-<b>POST /user/admin-api/client</b>
+<b>POST /client/admin-api</b>
 
 ### Request Body (Array Skeleton)
 
