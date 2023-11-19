@@ -71,6 +71,7 @@ Here's a sample `.env` file for the most minimal setup of Liquid:
 ```env
 NODE_ENV=development # `production` in production mode.
 COOKIE_SECURE=false # `true` in production with https.
+CORS_ALLOWED_ORIGINS=https://your.frontend.origin
 MONGO_DB_CONNECTION_STRING=mongodb://localhost:27017/liquid
 REDIS_PORT=6379
 REDIS_HOST=127.0.0.1
