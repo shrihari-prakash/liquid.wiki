@@ -652,3 +652,72 @@ Requires client authentication.
 ```
 
 </details>
+
+<details>
+<summary>
+<h2>Get Invite Codes</h2>
+<br/>
+Retrieves invite codes for a user.
+</summary>
+
+### Authentication
+
+Requires a client authentication
+
+### Scope
+
+`client:social:invite-code:read`
+
+### URL
+
+<b>GET /user/client-api/invite-codes</b>
+
+### Before You Start
+
+To enable the usage of invite codes, enable option `user.account-creation.enable-invite-only`. This will require an invitation code for any user signing up into the system. For the very first user who will not have any invite code to signup but will invite other users, turn off invite only and enable option `user.account-creation.force-generate-invite-codes`. This will enable invite code generation but will not require any invitation code to signup. After some invite codes are generated, you can turn on the intive only feature.
+
+### Request Parameters
+
+| Parameter | Type  | Description                                                                                          |
+| --------- | ----- | ---------------------------------------------------------------------------------------------------- |
+| target    | array | Array of invite codes. Absence of `targetId` parameter in objects means the invite code is not used. |
+
+### Response Sample
+
+```json
+{
+  "ok": 1,
+  "data": {
+    "inviteCodes": [
+      {
+        "code": "GU-2526-1687389089010",
+        "createdAt": "2023-06-21T16:31:29.012Z",
+        "updatedAt": "2023-09-06T15:07:42.794Z",
+        "targetId": "64f895bec011931326757de6"
+      },
+      {
+        "code": "IE-2949-1687895089010",
+        "createdAt": "2023-06-21T16:31:29.012Z",
+        "updatedAt": "2023-06-21T16:31:29.012Z"
+      },
+      {
+        "code": "RN-9486-1687365089009",
+        "createdAt": "2023-06-21T16:31:29.012Z",
+        "updatedAt": "2023-06-22T16:48:48.622Z"
+      },
+      {
+        "code": "AX-4751-1687286989010",
+        "createdAt": "2023-06-21T16:31:29.012Z",
+        "updatedAt": "2023-06-21T16:31:29.012Z"
+      },
+      {
+        "code": "PJ-5631-1689673089010",
+        "createdAt": "2023-06-21T16:31:29.012Z",
+        "updatedAt": "2023-06-21T16:31:29.012Z"
+      }
+    ]
+  }
+}
+```
+
+</details>
