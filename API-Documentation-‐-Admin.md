@@ -145,7 +145,7 @@ Requires delegated authentication.
 
 ### URL
 
-<b>POST /client/admin-api</b>
+<b>POST /client/admin-api/create</b>
 
 ### Request Body (Array Skeleton)
 
@@ -186,6 +186,59 @@ Requires delegated authentication.
 ```json
 {
   "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>List Applications</h2>
+<br/>
+List applications/clients in the system.
+</summary>
+
+### Authentication
+
+Requires delegated authentication.
+
+### Scope
+
+`admin:system:client:read`
+
+### URL
+
+<b>GET /client/admin-api/list</b>
+
+### Query Parameters
+
+| Parameter | Type    | Description                                      | Required / Optional |
+| --------- | ------- | ------------------------------------------------ | ------------------- |
+| limit     | integer | Records per page                                 | Optional            |
+| offset    | integer | `_id` field of last record in the previous page. | Optional            |
+
+### Response Data Parameters
+
+| Parameter    | Type  | Description            |
+| ------------ | ----- | ---------------------- |
+| applications | array | Array of applications. |
+
+### Response Sample
+
+```json
+{
+  "ok": 1,
+  "data": [
+    {
+      "id": "external_client",
+      "grants": ["client_credentials"],
+      "redirectUris": ["https://redirect.uri"],
+      "secret": "super-secure-client-secret",
+      "role": "external_client",
+      "scope": ["client:profile:read", "client:social:all"],
+      "displayName": "My External Client"
+    }
+  ]
 }
 ```
 
