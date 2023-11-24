@@ -425,7 +425,7 @@ When editing roles, the role sent in the body should be of less priority in rank
 
 ### URL
 
-<b>PATCH /user/admin-api/user</b>
+<b>PATCH /user/admin-api/update</b>
 
 ### Request Body
 
