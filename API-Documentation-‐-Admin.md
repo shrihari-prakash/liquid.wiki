@@ -1,3 +1,6 @@
+# Introducing Liquid Nitrogen
+To take administrative actions like managing users, connected apps and permissions, it is recommended that you use [The Nitrogen Project](https://github.com/shrihari-prakash/nitrogen) instead of rolling your own admin management portal. Nitrogen seamlessly connects with any Liquid instance with minimal configuration. But if you still want to use the admin APIs for some reason, all of them are documented in this page.
+ 
 # Admin APIs
 
 Restricted to system admins. Super Admin role has access to all these APIs. To provide access to other users, Super Admin needs to explicitly provide permissions using POST `user/admin-api/access` API. Needs an `authorization_code` grant login.
