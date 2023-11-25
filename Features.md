@@ -1,4 +1,4 @@
-For most parts, you should be able to get a good idea about Liquid features just by looking at the API Documentation section. But there are a few features that might require a little more support to get started with:
+For most parts, you should be able to get a good idea about Liquid features just by looking at the API Documentation section. But there are a few features that might require a little more support to get started with. Here are a few of them:
 
 ## Invite-Only Mode:
 Using the optional invite-only sign-up feature can be an effective way to create virality because it encourages existing users to invite their network to join the product. This also doubles as a spam account prevention system by ensuring a controlled userbase growth.
