@@ -1,0 +1,1 @@
+For most parts, you should be able to get a good idea about Liquid features just by looking at the API Documentation section. But there are a few features that might require a little more support to get started with:
