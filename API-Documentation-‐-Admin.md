@@ -141,7 +141,8 @@ Requires delegated authentication.
 
 ### Scope
 
-`admin:system:client:write`
+* `admin:system:internal-client:write`
+* `admin:system:external-client:write`
 
 ### URL
 
@@ -173,6 +174,120 @@ Requires delegated authentication.
     "displayName": "My External Client"
   }
 ]
+```
+
+### Response Parameters
+
+| Parameter | Type    | Description |
+| --------- | ------- | ----------- |
+| ok        | integer | 0 or 1      |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Update Application</h2>
+<br/>
+Updates an application client.
+</summary>
+
+### Authentication
+
+Requires delegated authentication.
+
+### Scope
+
+* `admin:system:internal-client:write`
+* `admin:system:external-client:write`
+
+### URL
+
+<b>PATCH /client/admin-api/update</b>
+
+### Request Body
+
+| Parameter    | Type                                                                         | Description                              | Required / Optional |
+| ------------ | ---------------------------------------------------------------------------- | ---------------------------------------- | ------------------- |
+| target       | string                                                                       | DBID of the client.                      | Required            |
+| id           | string                                                                       | ID of the client.                        | Required            |
+| grants       | array[enum(client_credentials, authorization_code, refresh_token, password)] | Grants allowed for the client            | Required            |
+| redirectUris | array                                                                        | Redirect URIs authorized for the client. | Required            |
+| secret       | string                                                                       | The client secret.                       | Required            |
+| role         | enum(internal_client, external_client)                                       | Role of the client.                      | Required            |
+| scope        | array                                                                        | Array of scope                           | Required            |
+| displayName  | string                                                                       | Display name of the client.              | Required            |
+
+### Request Sample (JSON)
+
+```json
+{
+  "target: "507f1f77bcf86cd799439011"
+  "id": "external_client",
+  "grants": ["client_credentials"],
+  "redirectUris": ["https://redirect.uri"],
+  "secret": "super-secure-client-secret",
+  "role": "external_client",
+  "scope": ["client:profile:read", "client:social:all"],
+  "displayName": "My External Client"
+}
+```
+
+### Response Parameters
+
+| Parameter | Type    | Description |
+| --------- | ------- | ----------- |
+| ok        | integer | 0 or 1      |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Delete Application</h2>
+<br/>
+Deletes an application client.
+</summary>
+
+### Authentication
+
+Requires delegated authentication.
+
+### Scope
+
+* `admin:system:internal-client:delete`
+* `admin:system:external-client:delete`
+
+### URL
+
+<b>DELETE /client/admin-api/delete</b>
+
+### Request Body
+
+| Parameter    | Type                                                                         | Description                              | Required / Optional |
+| ------------ | ---------------------------------------------------------------------------- | ---------------------------------------- | ------------------- |
+| target       | string                                                                       | DBID of the client.                      | Required            |
+
+### Request Sample (JSON)
+
+```json
+{
+  "target: "507f1f77bcf86cd799439011"
+}
 ```
 
 ### Response Parameters
