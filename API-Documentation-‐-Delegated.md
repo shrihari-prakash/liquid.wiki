@@ -605,7 +605,7 @@ Requires a delegated authentication
 
 ### Before You Start
 
-To enable the usage of invite codes, enable option `user.account-creation.enable-invite-only`. This will require an invitation code for any user signing up into the system. For the very first user who will not have any invite code to signup but will invite other users, turn off invite only and enable option `user.account-creation.force-generate-invite-codes`. This will enable invite code generation but will not require any invitation code to signup. After some invite codes are generated, you can turn on the intive only feature.
+Read more about the Invite-Only feature [here](https://github.com/shrihari-prakash/liquid/wiki/Features#invite-only-mode).
 
 ### Response Data Parameters
 
@@ -1418,9 +1418,9 @@ Requires delegated authentication
 
 `delegated:profile:write`
 
-### Special Instructions
+### Before You Start
 
-By default, the max size of the profile picture is set to 500KB. This can be changed by changing the option `user.profile-picture.max-file-size`. The size of the file should be provided in bytes.
+Read more about Profile Pictures [here](https://github.com/shrihari-prakash/liquid/wiki/Features#profile-pictures).
 
 ### URL
 
