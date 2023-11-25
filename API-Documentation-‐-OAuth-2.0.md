@@ -1,5 +1,5 @@
 > [!NOTE]
-> All standard OAuth APIs use `sake_case` for both request and response parameters to align with the OAuth 2.0 specification. The introspect API is specific to Liquid which alone uses `camelCase`.
+> All standard OAuth APIs use `sake_case` for both request and response parameters to comply with the OAuth 2.0 specifications. The introspect API is specific to Liquid which alone uses `camelCase`.
 
 # Client Authentication
 
