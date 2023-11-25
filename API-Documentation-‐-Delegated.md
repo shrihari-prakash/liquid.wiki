@@ -605,7 +605,7 @@ Requires a delegated authentication
 
 ### Before You Start
 
-Read more about the Invite-Only feature [here](https://github.com/shrihari-prakash/liquid/wiki/Features#invite-only-mode).
+Read more about the Invite-Only system [here](https://github.com/shrihari-prakash/liquid/wiki/Features#invite-only-mode).
 
 ### Response Data Parameters
 
