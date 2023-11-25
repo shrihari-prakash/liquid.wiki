@@ -1,6 +1,7 @@
 * [Home](https://github.com/shrihari-prakash/liquid/wiki)
 * [Making Liquid Production Ready](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready)
 * [Understanding Access Control and Integrating with Other Microservices](https://github.com/shrihari-prakash/liquid/wiki/Understanding-Access-Control-and-Integrating-with-Other-Microservices)
+* [Features](https://github.com/shrihari-prakash/liquid/wiki/Features)
 * [API Documentation](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation)
     * [API Documentation (OAuth)](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-%E2%80%90-OAuth-2.0)
     * [API Documentation (Delegated)](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-‐-Delegated)
