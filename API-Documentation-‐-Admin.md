@@ -1,4 +1,4 @@
-# Introducing Liquid Nitrogen
+# Introducing Liquid Nitrogen!
 To take administrative actions like managing users, connected apps and permissions, it is recommended that you use [The Nitrogen Project](https://github.com/shrihari-prakash/nitrogen) instead of rolling your own admin management portal. Nitrogen seamlessly connects with any Liquid instance with minimal configuration and uses the same administrative APIs under the hood.
 
 If you still want to use the admin APIs for some reason, all of them are documented in this page.
