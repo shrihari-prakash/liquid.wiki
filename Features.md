@@ -26,5 +26,5 @@ See the profile pictures API documentation [here](https://github.com/shrihari-pr
 3. Set the options `s3.endpoint`, `s3.access-key-id`, `s3.access-key-secret` and `s3.bucket-name`.
 
 ## Size restrictions:
-By default, the max size of the profile picture is set to 500KB. This can be changed by changing the option user.profile-picture.max-file-size. The size of the file should be provided in bytes.
+By default, the max size of the profile picture is set to `500KB`. This can be changed by changing the option `user.profile-picture.max-file-size`. The size of the file should be provided in bytes.
 
