@@ -6,7 +6,7 @@ Think of Liquid like integrating a readymade authentication and user management 
 
 ## Quick Start
 
-If you're looking for the quickest and most convenient way to run Liquid without installing manually the dependencies for database and cache by yourself, you can clone [this folder](https://github.com/shrihari-prakash/liquid/tree/main/quickstart) and replace the variable `CORS_ALLOWED_ORIGINS=https://your.frontend.origin` to reflect your application’s frontend origin. Then simply run `docker-compose up -d`. This is useful if you want to try and evaluate Liquid to see if it fits your needs or to locally develop your apps with Liquid.
+If you're looking for the quickest and most convenient way to run Liquid without installing manually the dependencies for database and cache by yourself, you can clone [this folder](https://github.com/shrihari-prakash/liquid/tree/main/quickstart) and replace the variable `CORS_ALLOWED_ORIGINS=http://localhost:2001,https://your.frontend.origin` to reflect your application’s frontend origin. Then simply run `docker-compose up -d`. This is useful if you want to try and evaluate Liquid to see if it fits your needs or to locally develop your apps with Liquid.
 
 Once your `docker-compose up -d` command succeeds and the containers are running, connect to your MongoDB instance running at `mongodb://localhost:27017` in your docker and add the following document to the `clients` collection (To do this easily, we recommend using [MongoDB Compass](https://www.mongodb.com/try/download/compass)):
 
