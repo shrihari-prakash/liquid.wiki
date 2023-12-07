@@ -16,6 +16,7 @@ Once your `docker-compose up -d` command succeeds and the containers are running
   "grants": ["client_credentials", "authorization_code", "refresh_token"],
   "redirectUris": [
     "http://localhost:2000/health",
+    "http://localhost:2001"
   ],
   "secret": "super-secure-client-secret",
   "role": "internal_client",
@@ -108,8 +109,6 @@ Now that we have our configuration files ready, let's boot up liquid with them.
 
 1. Pull the docker image by using command `docker pull shrihariprakash/liquid`.
 2. Create a collection in your database named `clients` and insert the following document into the collection (Make sure you edit the frontend URIs and secret in the document below):
-> [!NOTE]
-> If you came here from the Quickstart section, add http://localhost:2001 to the `redirectUris` attribute to use the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen).
 
 ```json
 {
