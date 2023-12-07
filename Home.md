@@ -109,7 +109,7 @@ Now that we have our configuration files ready, let's boot up liquid with them.
 1. Pull the docker image by using command `docker pull shrihariprakash/liquid`.
 2. Create a collection in your database named `clients` and insert the following document into the collection (Make sure you edit the frontend URIs and secret in the document below):
 > [!NOTE]
-> If you came here from the Quickstart section, add `https://localhost:2001` to the `redirectUris` attribute to use the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen).
+> If you came here from the Quickstart section, add https://localhost:2001 to the `redirectUris` attribute to use the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen).
 
 ```json
 {
@@ -184,7 +184,7 @@ db.users.updateOne( { username: "your_username" },
 This would give you full access to the system.
 
 > [!NOTE]
-> If you came from the Quickstart guide, you already have the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen) preconfigured with Liquid. You can manage users and permissions by navigating to `https://localhost:2001`.
+> If you came from the Quickstart guide, you already have the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen) preconfigured with Liquid. You can manage users and permissions by navigating to https://localhost:2001.
 
 ### Login
 
