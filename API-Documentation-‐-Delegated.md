@@ -204,6 +204,106 @@ NA
 
 <details>
 <summary>
+<h2>Do 2FA</h2>
+<br/>
+Complete Two-Factor authentication for a user after `/login`.
+</summary>
+
+### Authentication
+
+No Authentication
+
+### URL
+
+<b>POST /user/do-2fa</b>
+
+### Request Body
+
+| Parameter | Type   | Description                                      | Required / Optional |
+| --------- | ------ | ------------------------------------------------ | ------------------- |
+| target    | string | ID of the user for whom 2FA has to be completed. | Required            |
+| code      | string | 2FA code.                                        | Required            |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "target": "507f1f77bcf86cd799439011",
+    "code": 22625
+  }
+]
+```
+
+### Response Parameters
+
+| Parameter | Type    |
+| --------- | ------- |
+| ok        | boolean |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Enable 2FA</h2>
+<br/>
+Enable Two-Factor authentication for the user.
+</summary>
+
+### Authentication
+
+Requires delegated authentication
+
+### Scope
+
+`delegated:profile:2fa:write`
+
+### URL
+
+<b>POST /user/2fa</b>
+
+### Request Body
+
+| Parameter | Type    | Description | Required / Optional |
+| --------- | ------- | ----------- | ------------------- |
+| state     | boolean | 2FA status. | Required            |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "state": true
+  }
+]
+```
+
+### Response Parameters
+
+| Parameter | Type    |
+| --------- | ------- |
+| ok        | boolean |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
 <h2>Logout</h2>
 <br/>
 Logs out the current user.
