@@ -1,3 +1,10 @@
+# Introducing Liquid Nitrogen!
+To take administrative actions like managing users, connected apps and permissions, it is recommended that you use [The Nitrogen Project](https://github.com/shrihari-prakash/nitrogen) instead of rolling your own admin management portal. Nitrogen seamlessly connects with any Liquid instance with minimal configuration and uses the same administrative APIs under the hood.
+
+If you still want to use the admin APIs for some reason, all of them are documented in this page.
+
+![Liquid Nitrogen](https://github.com/shrihari-prakash/nitrogen/raw/main/images/banner.png)
+ 
 # Admin APIs
 
 Restricted to system admins. Super Admin role has access to all these APIs. To provide access to other users, Super Admin needs to explicitly provide permissions using POST `user/admin-api/access` API. Needs an `authorization_code` grant login.
@@ -141,7 +148,8 @@ Requires delegated authentication.
 
 ### Scope
 
-`admin:system:client:write`
+* `admin:system:internal-client:write`
+* `admin:system:external-client:write`
 
 ### URL
 
@@ -173,6 +181,120 @@ Requires delegated authentication.
     "displayName": "My External Client"
   }
 ]
+```
+
+### Response Parameters
+
+| Parameter | Type    | Description |
+| --------- | ------- | ----------- |
+| ok        | integer | 0 or 1      |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Update Application</h2>
+<br/>
+Updates an application client.
+</summary>
+
+### Authentication
+
+Requires delegated authentication.
+
+### Scope
+
+* `admin:system:internal-client:write`
+* `admin:system:external-client:write`
+
+### URL
+
+<b>PATCH /client/admin-api/update</b>
+
+### Request Body
+
+| Parameter    | Type                                                                         | Description                              | Required / Optional |
+| ------------ | ---------------------------------------------------------------------------- | ---------------------------------------- | ------------------- |
+| target       | string                                                                       | DBID of the client.                      | Required            |
+| id           | string                                                                       | ID of the client.                        | Required            |
+| grants       | array[enum(client_credentials, authorization_code, refresh_token, password)] | Grants allowed for the client            | Required            |
+| redirectUris | array                                                                        | Redirect URIs authorized for the client. | Required            |
+| secret       | string                                                                       | The client secret.                       | Required            |
+| role         | enum(internal_client, external_client)                                       | Role of the client.                      | Required            |
+| scope        | array                                                                        | Array of scope                           | Required            |
+| displayName  | string                                                                       | Display name of the client.              | Required            |
+
+### Request Sample (JSON)
+
+```json
+{
+  "target: "507f1f77bcf86cd799439011"
+  "id": "external_client",
+  "grants": ["client_credentials"],
+  "redirectUris": ["https://redirect.uri"],
+  "secret": "super-secure-client-secret",
+  "role": "external_client",
+  "scope": ["client:profile:read", "client:social:all"],
+  "displayName": "My External Client"
+}
+```
+
+### Response Parameters
+
+| Parameter | Type    | Description |
+| --------- | ------- | ----------- |
+| ok        | integer | 0 or 1      |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Delete Application</h2>
+<br/>
+Deletes an application client.
+</summary>
+
+### Authentication
+
+Requires delegated authentication.
+
+### Scope
+
+* `admin:system:internal-client:delete`
+* `admin:system:external-client:delete`
+
+### URL
+
+<b>DELETE /client/admin-api/delete</b>
+
+### Request Body
+
+| Parameter    | Type                                                                         | Description                              | Required / Optional |
+| ------------ | ---------------------------------------------------------------------------- | ---------------------------------------- | ------------------- |
+| target       | string                                                                       | DBID of the client.                      | Required            |
+
+### Request Sample (JSON)
+
+```json
+{
+  "target: "507f1f77bcf86cd799439011"
+}
 ```
 
 ### Response Parameters
@@ -717,7 +839,7 @@ Requires a delegated authentication
 
 ### Before You Start
 
-To enable the usage of invite codes, enable option `user.account-creation.enable-invite-only`. This will require an invitation code for any user signing up into the system. For the very first user who will not have any invite code to signup but will invite other users, turn off invite only and enable option `user.account-creation.force-generate-invite-codes`. This will enable invite code generation but will not require any invitation code to signup. After some invite codes are generated, you can turn on the intive only feature.
+Read more about the Invite-Only system [here](https://github.com/shrihari-prakash/liquid/wiki/Features#invite-only-mode).
 
 ### Query Parameters
 

@@ -6,7 +6,7 @@ Think of Liquid like integrating a readymade authentication and user management 
 
 ## Quick Start
 
-If you're looking for the quickest and most convenient way to run Liquid without installing manually the dependencies for database and cache by yourself, you can clone [this folder](https://github.com/shrihari-prakash/liquid/tree/main/quickstart) and replace the variable `CORS_ALLOWED_ORIGINS=https://your.frontend.origin` to reflect your application’s frontend origin. Then simply run `docker-compose up -d`. This is useful if you want to try and evaluate Liquid to see if it fits your needs or to locally develop your apps with Liquid.
+If you're looking for the quickest and most convenient way to run Liquid without installing manually the dependencies for database and cache by yourself, you can clone [this folder](https://github.com/shrihari-prakash/liquid/tree/main/quickstart) and replace the variable `CORS_ALLOWED_ORIGINS=http://localhost:2001,https://your.frontend.origin` to reflect your application’s frontend origin. Then simply run `docker-compose up -d`. This is useful if you want to try and evaluate Liquid to see if it fits your needs or to locally develop your apps with Liquid.
 
 Once your `docker-compose up -d` command succeeds and the containers are running, connect to your MongoDB instance running at `mongodb://localhost:27017` in your docker and add the following document to the `clients` collection (To do this easily, we recommend using [MongoDB Compass](https://www.mongodb.com/try/download/compass)):
 
@@ -16,6 +16,7 @@ Once your `docker-compose up -d` command succeeds and the containers are running
   "grants": ["client_credentials", "authorization_code", "refresh_token"],
   "redirectUris": [
     "http://localhost:2000/health",
+    "http://localhost:2001"
   ],
   "secret": "super-secure-client-secret",
   "role": "internal_client",
@@ -163,7 +164,7 @@ Now we have our liquid instance running. That's fantastic! There's just one more
 
 1. Visit `/signup` and fill the details.
 2. Click on Create Account.
-3. If you have email verifications enabled, a code is sent to your email. Enter this code on the verification page. If you have verifications disabled, you are redirected to the login page. Do not login yet.
+3. If you have email verifications enabled, a code is sent to your email. Enter this code on the verification page. If you have verifications disabled, you are redirected to the login page. **DO NOT LOGIN YET!**.
 
 Once you sign up for an account, you would need to make yourself super admin by editing the database entry for your account. This is the last time you will touch the database manually. Run the following commands in your MongoDB instance:
 
@@ -180,6 +181,9 @@ db.users.updateOne( { username: "your_username" },
 ```
 
 This would give you full access to the system.
+
+> [!NOTE]
+> If you came from the Quickstart guide, you already have the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen) preconfigured with Liquid. You can manage users and permissions by navigating to http://localhost:2001.
 
 ### Login
 
