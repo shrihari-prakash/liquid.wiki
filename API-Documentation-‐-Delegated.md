@@ -159,9 +159,11 @@ NA
 
 ### Response Data Parameters
 
-| Parameter | Type   | Description      |
-| --------- | ------ | ---------------- |
-| user      | object | The user details |
+| Parameter   | Type   | Description                                     |
+| ----------- | ------ | ----------------------------------------------- |
+| userInfo    | object | The user details                                |
+| 2faEnabled  | object | Specifies if 2FA is enabled for the user        |
+| sessionHash | object | Unqiue ID for the session to be sent in /do-2fa |
 
 ### Response Sample
 
@@ -219,10 +221,11 @@ No Authentication
 
 ### Request Body
 
-| Parameter | Type   | Description                                      | Required / Optional |
-| --------- | ------ | ------------------------------------------------ | ------------------- |
-| target    | string | ID of the user for whom 2FA has to be completed. | Required            |
-| code      | string | 2FA code.                                        | Required            |
+| Parameter   | Type   | Description                                      | Required / Optional |
+| ----------- | ------ | ------------------------------------------------ | ------------------- |
+| target      | string | ID of the user for whom 2FA has to be completed. | Required            |
+| code        | string | 2FA code.                                        | Required            |
+| sessionHash | string | Unique code for the login from /login API.       | Required            |
 
 ### Request Sample (JSON)
 
