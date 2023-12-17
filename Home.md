@@ -8,8 +8,6 @@ Think of Liquid like integrating a readymade authentication and user management 
 
 If you're looking for the quickest and most convenient way to run Liquid without installing manually the dependencies for database and cache by yourself, you can clone [this folder](https://github.com/shrihari-prakash/liquid/tree/main/quickstart) and replace the variable `CORS_ALLOWED_ORIGINS=http://localhost:2001,https://your.frontend.origin` to reflect your application’s frontend origin. Then simply run `docker-compose up -d`. This is useful if you want to try and evaluate Liquid to see if it fits your needs or to locally develop your apps with Liquid.
 
-Now the Liquid UI should be accessible at http://localhost:2000.
-
 The Quickstart script by default runs in "Demo Mode", which means, an application and a user is already created for you so that you can jump straight into evaluating Liquid with zero configuration. The script also comes with the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen) preconfigured. You can manage users and permissions by navigating to http://localhost:2001.
 
 To learn how to integrate your application with Liquid, continue reading the [login](#Login) section.
