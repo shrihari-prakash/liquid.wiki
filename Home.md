@@ -8,26 +8,12 @@ Think of Liquid like integrating a readymade authentication and user management 
 
 If you're looking for the quickest and most convenient way to run Liquid without installing manually the dependencies for database and cache by yourself, you can clone [this folder](https://github.com/shrihari-prakash/liquid/tree/main/quickstart) and replace the variable `CORS_ALLOWED_ORIGINS=http://localhost:2001,https://your.frontend.origin` to reflect your application’s frontend origin. Then simply run `docker-compose up -d`. This is useful if you want to try and evaluate Liquid to see if it fits your needs or to locally develop your apps with Liquid.
 
-Once your `docker-compose up -d` command succeeds and the containers are running, connect to your MongoDB instance running at `mongodb://localhost:27017` in your docker and add the following document to the `clients` collection (To do this easily, we recommend using [MongoDB Compass](https://www.mongodb.com/try/download/compass)):
+Now the Liquid UI should be accessible at http://localhost:2000.
 
-```json
-{
-  "id": "application_client",
-  "grants": ["client_credentials", "authorization_code", "refresh_token"],
-  "redirectUris": [
-    "http://localhost:2000/health",
-    "http://localhost:2001"
-  ],
-  "secret": "super-secure-client-secret",
-  "role": "internal_client",
-  "scope": ["*"],
-  "displayName": "Application Client"
-}
-```
+The Quickstart script by default runs in "Demo Mode", which means, an application and a user is already created for you so that you can jump straight into evaluating Liquid with zero configuration. The script also comes with the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen) preconfigured. You can manage users and permissions by navigating to http://localhost:2001.
 
-Now the Liquid UI should be accessible at http://localhost:2000. From this point, you can jump straight to [First Time Setup](#First-time-setup) section.
-
-For production usage, please read further and after the first time setup, refer to the [Prduction Guide](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready) to make your instance production ready.
+> [!IMPORTANT]
+> You should NEVER use the Quickstart for productio deployments. For production usage, please read this page further and after the first time setup, refer to the [Prduction Guide](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready) to make your instance production ready.
 
 ## Before you start
 
@@ -181,10 +167,7 @@ db.users.updateOne( { username: "your_username" },
 })
 ```
 
-This would give you full access to the system.
-
-> [!NOTE]
-> If you came from the Quickstart guide, you already have the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen) preconfigured with Liquid. You can manage users and permissions by navigating to http://localhost:2001.
+This would give you full access to the system. 
 
 ### Login
 
