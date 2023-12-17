@@ -12,8 +12,10 @@ Now the Liquid UI should be accessible at http://localhost:2000.
 
 The Quickstart script by default runs in "Demo Mode", which means, an application and a user is already created for you so that you can jump straight into evaluating Liquid with zero configuration. The script also comes with the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen) preconfigured. You can manage users and permissions by navigating to http://localhost:2001.
 
+To learn how to integrate your application with Liquid, continue reading the [login](#Login) section.
+
 > [!IMPORTANT]
-> You should NEVER use the Quickstart for productio deployments. For production usage, please read this page further and after the first time setup, refer to the [Prduction Guide](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready) to make your instance production ready.
+> You should NEVER use the Quickstart for production deployments. For production usage, please read this page further and after the first time setup, refer to the [Production Guide](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready) to make your instance production ready.
 
 ## Before you start
 
