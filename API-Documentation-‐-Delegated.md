@@ -263,7 +263,34 @@ No Authentication
 
 ```json
 {
-  "ok": 1
+  "data": {
+    "user": {
+      "_id": "507f1f77bcf86cd799439011",
+      "firstName": "John",
+      "middleName": null,
+      "lastName": "Doe",
+      "gender": "male",
+      "username": "john_doe",
+      "role": "user",
+      "bio": "Grab a straw, because you suck.",
+      "designation": "Software Engineer",
+      "profilePictureUrl": "https://profile.picture/url",
+      "pronouns": "he/him",
+      "verified": true,
+      "varifiedDate": "2023-09-12T15:50:58.690Z",
+      "customLink": "https://custom.link",
+      "followingCount": 0,
+      "followerCount": 0,
+      "isPrivate": true,
+      "isSubscribed": true,
+      "subscriptionTier": "string",
+      "subscriptionExpiry": "2023-09-12T15:50:58.691Z",
+      "isBanned": true,
+      "isRestricted": true,
+      "email": "john_doe@example.com",
+      "phone": "string"
+    }
+  }
 }
 ```
 
