@@ -144,6 +144,7 @@ NA
 | username  | string | Username for the user. Contains text, numbers and \_ and at least 8 letters | Required            |
 | email     | string | Email address of the user.                                                  | Required            |
 | password  | string | Password for the user.                                                      | Required            |
+| userAgent | string | User Agent of the browser.                                                  | Required            |
 
 ### Request Sample (JSON)
 
@@ -152,7 +153,8 @@ NA
   {
     "username": "john_doe",
     "email": "user@example.com",
-    "password": "$uper&ecurePassw0rd"
+    "password": "$uper&ecurePassw0rd",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Mobile/15E148 Safari/604.1"
   }
 ]
 ```
