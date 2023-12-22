@@ -165,11 +165,12 @@ NA
 | 2faEnabled  | object | Specifies if 2FA is enabled for the user        |
 | sessionHash | object | Unqiue ID for the session to be sent in /do-2fa |
 
-### Response Sample
+### Response Sample - Without 2FA
 
 ```json
 {
   "data": {
+    "2faEnabled": false,
     "user": {
       "_id": "507f1f77bcf86cd799439011",
       "firstName": "John",
@@ -194,9 +195,23 @@ NA
       "isBanned": true,
       "isRestricted": true,
       "email": "john_doe@example.com",
-      "phone": "string",
-      "isFollowing": true,
-      "requested": true
+      "phone": "string"
+    }
+  }
+}
+```
+
+### Response Sample - With 2FA
+
+```json
+{
+  "data": {
+    "2faEnabled": true,
+    "sessionHash": "0f4e1ea6-9f2f-4239-96ec-64cbfc7e4815",
+    "user": {
+      "_id": "507f1f77bcf86cd799439011",
+      "username": "john_doe",
+      "email": "john_doe@example.com"
     }
   }
 }
