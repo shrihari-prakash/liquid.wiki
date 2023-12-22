@@ -169,6 +169,7 @@ NA
 
 ```json
 {
+  "ok": 1,
   "data": {
     "2faEnabled": false,
     "user": {
@@ -205,6 +206,7 @@ NA
 
 ```json
 {
+  "ok": 1,
   "data": {
     "2faEnabled": true,
     "sessionHash": "0f4e1ea6-9f2f-4239-96ec-64cbfc7e4815",
@@ -263,6 +265,7 @@ No Authentication
 
 ```json
 {
+  "ok": 1,
   "data": {
     "user": {
       "_id": "507f1f77bcf86cd799439011",
