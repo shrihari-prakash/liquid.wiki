@@ -1242,7 +1242,7 @@ Requires delegated authentication
 
 ### URL
 
-<b>POST /user/accept-follow-request</b>
+<b>PATCH /user/follow-request</b>
 
 ### Request Body
 
