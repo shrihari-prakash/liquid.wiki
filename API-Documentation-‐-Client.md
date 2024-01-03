@@ -191,7 +191,8 @@ Requires client authentication.
         "isBanned": false,
         "isRestricted": false,
         "email": "john.doe@example.com",
-        "phone": "0000000000"
+        "phone": "0000000000",
+        "customData": {}
       }
     ]
   }
@@ -262,10 +263,71 @@ Requires client authentication.
         "isBanned": false,
         "isRestricted": false,
         "email": "john.doe@example.com",
-        "phone": "0000000000"
+        "phone": "0000000000",
+        "customData": {}
       }
     ]
   }
+}
+```
+
+</details>
+
+<details>
+<summary>
+<h2>Update User Custom Data</h2>
+<br/>
+Updates a user's custom data.
+</summary>
+
+### Authentication
+
+Requires delegated authentication.
+
+### Scope
+
+`admin:profile:custom-data:write`
+
+### Before You Start
+
+Read about custom data [here](https://github.com/shrihari-prakash/liquid/wiki/Features#custom-user-data)
+
+### URL
+
+<b>PUT /user/admin-api/custom-data</b>
+
+### Request Body
+
+| Parameter        | Type   | Description                                                                 | Required / Optional |
+| ---------------- | ------ | --------------------------------------------------------------------------- | ------------------- |
+| target           | string | `_id` of the user.                                                          | Required            |
+| customData       | object | JSON data object                                                            | Required            |
+
+### Request Sample (JSON)
+
+```json
+{
+  "target": "507f1f77bcf86cd799439011",
+  "customData": {
+    "themePreference": "dark",
+    "nestedKey": {
+      "integer": 1
+    }
+  }
+}
+```
+
+### Response Parameters
+
+| Parameter | Type    | Description |
+| --------- | ------- | ----------- |
+| ok        | integer | 0 or 1      |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
 }
 ```
 
