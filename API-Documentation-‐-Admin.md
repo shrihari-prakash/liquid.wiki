@@ -609,7 +609,7 @@ Requires delegated authentication.
 
 ### Scope
 
-- `admin:profile:custom-data:write`
+`admin:profile:custom-data:write`
 
 ### Before You Start
 
