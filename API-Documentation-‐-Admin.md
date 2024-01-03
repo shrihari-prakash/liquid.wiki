@@ -629,18 +629,15 @@ Read about custom data [here](https://github.com/shrihari-prakash/liquid/wiki/Fe
 ### Request Sample (JSON)
 
 ```json
-[
-  {
-    "username": "john_doe",
-    "firstName": "John",
-    "lastName": "Doe",
-    "role": "user",
-    "phoneCountryCode": "+00",
-    "phone": "0000000000",
-    "email": "user@example.com",
-    "password": "$uper&ecurePassw0rd"
+{
+  "target": "507f1f77bcf86cd799439011",
+  "customData": {
+    "themePreference": "dark",
+    "nestedKey": {
+      "integer": 1
+    }
   }
-]
+}
 ```
 
 ### Response Parameters
