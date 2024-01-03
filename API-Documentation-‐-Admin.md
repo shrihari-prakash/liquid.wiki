@@ -617,7 +617,7 @@ Read about custom data [here](https://github.com/shrihari-prakash/liquid/wiki/Fe
 
 ### URL
 
-<b>PUT /user/admin-api/update</b>
+<b>PUT /user/admin-api/custom-data</b>
 
 ### Request Body
 
