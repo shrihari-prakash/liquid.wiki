@@ -429,7 +429,8 @@ Requires delegated authentication.
         "isBanned": false,
         "isRestricted": false,
         "email": "john.doe@example.com",
-        "phone": "0000000000"
+        "phone": "0000000000",
+        "customData": {}
       }
     ]
   }
@@ -500,7 +501,8 @@ Requires delegated authentication.
         "isBanned": false,
         "isRestricted": false,
         "email": "john.doe@example.com",
-        "phone": "0000000000"
+        "phone": "0000000000",
+        "customData": {}
       }
     ]
   }
