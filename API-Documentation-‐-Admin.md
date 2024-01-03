@@ -598,6 +598,69 @@ When editing roles, the role sent in the body should be of less priority in rank
 
 <details>
 <summary>
+<h2>Update User Custom Data</h2>
+<br/>
+Updates a user's custom data.
+</summary>
+
+### Authentication
+
+Requires delegated authentication.
+
+### Scope
+
+- `admin:profile:custom-data:write`
+
+### Before You Start
+
+Read about custom data [here](https://github.com/shrihari-prakash/liquid/wiki/Features#custom-user-data)
+
+### URL
+
+<b>PUT /user/admin-api/update</b>
+
+### Request Body
+
+| Parameter        | Type   | Description                                                                 | Required / Optional |
+| ---------------- | ------ | --------------------------------------------------------------------------- | ------------------- |
+| target           | string | `_id` of the user.                                                          | Required            |
+| customData       | object | JSON data object                                                            | Required            |
+
+### Request Sample (JSON)
+
+```json
+[
+  {
+    "username": "john_doe",
+    "firstName": "John",
+    "lastName": "Doe",
+    "role": "user",
+    "phoneCountryCode": "+00",
+    "phone": "0000000000",
+    "email": "user@example.com",
+    "password": "$uper&ecurePassw0rd"
+  }
+]
+```
+
+### Response Parameters
+
+| Parameter | Type    | Description |
+| --------- | ------- | ----------- |
+| ok        | integer | 0 or 1      |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
+
+<details>
+<summary>
 <h2>Get Editable Fields</h2>
 <br/>
 Get the field names you can edit while using <b>PATCH /user/admin-api/user</b>.
