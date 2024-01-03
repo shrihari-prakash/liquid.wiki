@@ -196,7 +196,8 @@ NA
       "isBanned": true,
       "isRestricted": true,
       "email": "john_doe@example.com",
-      "phone": "string"
+      "phone": "string",
+      "customData": {}
     }
   }
 }
@@ -291,7 +292,8 @@ No Authentication
       "isBanned": true,
       "isRestricted": true,
       "email": "john_doe@example.com",
-      "phone": "string"
+      "phone": "string",
+      "customData": {}
     }
   }
 }
@@ -590,7 +592,8 @@ Requires delegated authentication.
         "isBanned": false,
         "isRestricted": false,
         "email": "john.doe@example.com",
-        "phone": "0000000000"
+        "phone": "0000000000",
+        "customData": {}
       }
     ]
   }
@@ -723,7 +726,8 @@ Requires delegated authentication.
         "isBanned": false,
         "isRestricted": false,
         "email": "john.doe@example.com",
-        "phone": "0000000000"
+        "phone": "0000000000",
+        "customData": {}
       }
     ]
   }
@@ -874,7 +878,8 @@ Requires delegated authentication.
           "isBanned": false,
           "isRestricted": false,
           "email": "rick_asthley@example.com",
-          "phone": "0000000000"
+          "phone": "0000000000",
+          "customData": {}
         }
       }
     ]
@@ -1146,7 +1151,8 @@ Requires delegated authentication.
           "isBanned": false,
           "isRestricted": false,
           "email": "rick_asthley@example.com",
-          "phone": "0000000000"
+          "phone": "0000000000",
+          "customData": {}
         }
       }
     ]
@@ -1215,7 +1221,8 @@ Requires delegated authentication.
           "isBanned": false,
           "isRestricted": false,
           "email": "rick_asthley@example.com",
-          "phone": "0000000000"
+          "phone": "0000000000",
+          "customData": {}
         }
       }
     ]
@@ -1340,7 +1347,8 @@ Requires delegated authentication.
           "isBanned": false,
           "isRestricted": false,
           "email": "rick_asthley@example.com",
-          "phone": "0000000000"
+          "phone": "0000000000",
+          "customData": {}
         }
       }
     ]
@@ -1416,7 +1424,8 @@ Requires delegated authentication.
           "isBanned": false,
           "isRestricted": false,
           "email": "rick_asthley@example.com",
-          "phone": "0000000000"
+          "phone": "0000000000",
+          "customData": {}
         }
       }
     ]
@@ -1492,7 +1501,8 @@ Requires delegated authentication.
           "isBanned": false,
           "isRestricted": false,
           "email": "rick_asthley@example.com",
-          "phone": "0000000000"
+          "phone": "0000000000",
+          "customData": {}
         }
       }
     ]
