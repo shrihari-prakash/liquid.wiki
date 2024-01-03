@@ -43,3 +43,11 @@ See the profile pictures API documentation [here](https://github.com/shrihari-pr
 ## Size restrictions:
 
 By default, the max size of the profile picture is set to `500KB`. This can be changed by changing the option `user.profile-picture.max-file-size`. The size of the file should be provided in bytes.
+
+# Custom User Data:
+
+If the set of pre-defined fields is not enough for your use case, it is possible to add your own custom data to a user. Think of it like a small JSON storage where you can store things like a user's theme choice, onboarding status, or their address details. Quite literally anything you can think of. The [PUT custom-data](#) can be used to do this.
+
+It is recommended that you do not store any secrets / sensitive data here. If you do plan on storing such things, try to encrypt them before storing them to `customData`.
+
+> NOTE: Updating a user's custom data will overwrite any previous customData that is present.
