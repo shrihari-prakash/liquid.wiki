@@ -386,6 +386,40 @@ NA
 ```
 
 </details>
+<details>
+<summary>
+<h2>Logout All</h2>
+<br/>
+Logs out all sessions and invalidates all access and refresh tokens of the current user.
+</summary>
+
+### Authentication
+
+Requires a delegated authentication
+
+### Scope
+
+NA
+
+### URL
+
+<b>GET /user/logout-all</b>
+
+### Response Parameters
+
+| Parameter | Type    | Description |
+| --------- | ------- | ----------- |
+| ok        | integer | 0 or 1      |
+
+### Response Sample
+
+```json
+{
+  "ok": 1
+}
+```
+
+</details>
 
 <details>
 <summary>
