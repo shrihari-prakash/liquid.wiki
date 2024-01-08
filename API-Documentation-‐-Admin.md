@@ -532,20 +532,7 @@ Requires delegated authentication.
 
 ### Before You Start
 
-Adjust the editable fields for the system using option `admin-api.user.profile.editable-fields`.
-
-If you want to be more granular about the field write access per person, they can be granted specifically scopes that allow editing a field that lies in a particular sensitivity level. Fields are typically categorised into 4 categories according to how sensitive they are:
-
-- **Extreme sensitive fields**: scope, deleted, deletedDate
-- **High sensitive fields**: username, password, role, verified, addressLine1, addressLine2, city, country, pincode
-- **Medium Sensitive Fields**: email, emailVerified, phone, phoneVerified, secondaryPhone, secondaryPhoneVerified, credits
-- **Low Sensitive Fields**: firstName, middleName, lastName, gender, preferredLanguage, designation, bio, customLink, pronouns, organization
-
-Once you have identified the level of write access you want to provide a user, you can provide them the respective scope in the format`admin:profile:sensitive:<sensitivity-level>:write`. Note that sensitivity extreme does not immediately grant access to sensitivity low, medium and high. Sensitivity levels have to be provided for all required levels.
-
-By default, Liquid does not allow editing anything before assigning the sensitivity scopes.
-
-When editing roles, the role sent in the body should be of less priority in ranking than the user that is requesting the API unless the requesting user is a super_admin. For instance, a user with role ‘user’ cannot make someone an ‘admin’.
+Read about editing users [here](https://github.com/shrihari-prakash/liquid/wiki/Features#updating-user-fields)
 
 ### URL
 
