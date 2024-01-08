@@ -56,7 +56,7 @@ When fields are changed by a user themselves, it is possible to control which fi
 
 When fields are updated by admins, the process is much more sophisticated:
 
-Before you start, give your admins the permissions `admin:profile:read` and `admin:profile:write`. Adjust the editable fields for admins by using option `admin-api.user.profile.editable-fields`.
+Before you start, give your admins the permissions `admin:profile:read`, `admin:profile:write` and `admin:configuration:read`. Adjust the editable fields for admins by using option `admin-api.user.profile.editable-fields`.
 
 If you want to be more granular about the field write access per person, they can be granted specifically scopes that allow editing a field that lies in a particular sensitivity level. Fields are typically categorised into 4 categories according to how sensitive they are:
 
