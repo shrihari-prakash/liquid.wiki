@@ -293,7 +293,7 @@ Requires delegated authentication.
 
 ```json
 {
-  "target: "507f1f77bcf86cd799439011"
+  "target": "507f1f77bcf86cd799439011"
 }
 ```
 
