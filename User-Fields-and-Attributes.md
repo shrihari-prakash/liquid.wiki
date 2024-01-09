@@ -59,3 +59,5 @@ See restrict API usage [here](https://github.com/shrihari-prakash/liquid/wiki/AP
 Credits are usually similar to virtual money that you can use for controlling paid features. You can also use this as a reward points system. See usage [here](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-%E2%80%90-Client#update-user-credits) (Client API) and [here](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-%E2%80%90-Admin#update-user-credits) (Admin API)
 
 1. credits
+
+If all are not enough for your use case, you can extend the user object by using the [Custom Data](https://github.com/shrihari-prakash/liquid/wiki/Features#custom-user-data) mechanism.
