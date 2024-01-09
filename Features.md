@@ -58,12 +58,7 @@ When fields are updated by admins, the process is much more sophisticated:
 
 Before you start, give your admins the permissions `admin:profile:read`, `admin:profile:write` and `admin:configuration:read`. Adjust the editable fields for admins by using option `admin-api.user.profile.editable-fields`.
 
-If you want to be more granular about the field write access per person, they can be granted specifically scopes that allow editing a field that lies in a particular sensitivity level. Fields are typically categorised into 4 categories according to how sensitive they are:
-
-- **Extreme sensitive fields**: scope, deleted, deletedDate
-- **High sensitive fields**: username, password, role, verified, addressLine1, addressLine2, city, country, pincode
-- **Medium Sensitive Fields**: email, emailVerified, phone, phoneVerified, secondaryPhone, secondaryPhoneVerified, credits
-- **Low Sensitive Fields**: firstName, middleName, lastName, gender, preferredLanguage, designation, bio, customLink, pronouns, organization
+If you want to be more granular about the field write access per person, they can be granted specifically scopes that allow editing a field that lies in a particular sensitivity level. Fields are typically categorized into 3 categories according to how sensitive they are. Read more about field sensitivity levels [here](https://github.com/shrihari-prakash/liquid/wiki/User-Fields-and-Attributes).
 
 Once you have identified the level of write access you want to provide a user, you can provide them the respective scope in the format `admin:profile:sensitive:<sensitivity-level>:write`. Note that sensitivity extreme does not immediately grant access to sensitivity low, medium and high. Sensitivity levels have to be provided for all required levels.
 
