@@ -50,7 +50,7 @@ See ban API usage [here](https://github.com/shrihari-prakash/liquid/wiki/API-Doc
 3. bannedBy
 
 ## Restricted Accounts
-See restrict API usage [here](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-%E2%80%90-Client#restrict-user) (Client API) and [here](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-%E2%80%90-Admin#verify-user) (Admin API)
+By default, Liquid does not use `isRestricted` flag for anything at all. But this is a useful feature if you want to shadow ban a user. For instance, based on this flag, you could decide to restrict how often people see a user's post. See restrict API usage [here](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-%E2%80%90-Client#restrict-user) (Client API) and [here](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-%E2%80%90-Admin#verify-user) (Admin API)
 1. isRestricted
 2. restrictedDate
 3. restrictedBy
