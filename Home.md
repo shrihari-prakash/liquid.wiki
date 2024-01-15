@@ -21,6 +21,11 @@ This is useful if you want to try and evaluate Liquid to see if it fits your nee
 
 The Quickstart script by default runs in "Demo Mode", which means, an application and a user is already created for you so that you can jump straight into evaluating Liquid with zero configuration. The script also comes with the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen) preconfigured. You can manage users and permissions by navigating to http://localhost:2001.
 
+### Demo user
+**Username:** liquid_demo
+
+**Password:** liquid_demo
+
 To learn how to integrate your application with Liquid, continue reading the [login](#Login) section.
 
 > [!IMPORTANT]
