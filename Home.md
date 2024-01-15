@@ -9,7 +9,7 @@ Think of Liquid like integrating a readymade authentication and user management 
 If you're looking for the quickest and most convenient way to run Liquid without installing manually the dependencies for database and cache by yourself, do the following:
 
 1. Run 
-```
+```shell
 curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/main/quickstart/docker-compose.yaml > docker-compose.yaml
 curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/main/quickstart/.env > .env
 curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/main/quickstart/app-config.json > app-config.json
