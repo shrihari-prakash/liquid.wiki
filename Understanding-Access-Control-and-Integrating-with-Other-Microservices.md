@@ -68,9 +68,13 @@ Once this file is ready, you can extend the Liquid scopes by providing the path 
 
 If the microservices that need to use Liquid as an auth service are running on Node.js, you can authenticate your routes by using the [Liquid Node Authenticator](https://www.npmjs.com/package/liquid-node-authenticator) package.
 
-When you authenticate a user by using `liquidAuthenticator.authenticate(token);`, Liquid returns some important information about the token and the user associated with it.
+When you authenticate a user by using `const tokenDetails = liquidAuthenticator.authenticate(token);`, Liquid returns some important information about the token and the user associated with it.
 
-You can verify the scope of the token by using the `result.scope` field of the `authenticate` result. You can choose to disallow an API call if the scope field doesn't include the scope that is required for the API call. This is extremely simple to do in Liquid Node Authenticator. Simply call the `checkTokenScope` method with the token details.:
+You can get the user associated with the token by inspecting the `tokenDetails.user` field.
+
+Under the hood, Liquid Node Authenticator (LNA) utilizes the API endpoint `/oauth/introspect` by sending the token in `token` field of the request body to get this information. If your microservice is not running on node, you can use this API to authenticate users from your microservice.
+
+Each token comes with a `scope` field that contains all authorized scopes for the token. You can choose to disallow an API call if the scope field doesn't include the scope that is required for an API call. This is extremely simple to do in Liquid Node Authenticator. Simply call the `checkTokenScope` method with the token details:
 
 ```js
 const tokenDetails = await liquidAuthenticator.authenticate(token);
@@ -91,9 +95,6 @@ If for some reason, you want to do the scope checking by yourself **(NOT RECOMME
 
 ```js
 const response = await fetch(`https://liquid-host/user/scopes`)
-if (!response.ok) {
-    throw new Error(`Failed to fetch scopes. Status: ${response.status}`)
-}
 const scopes = (await response.json()).data.scopes;
 
 function isScopeAllowed(scope, allowedScopes) {
@@ -114,7 +115,3 @@ console.log(
   isScopeAllowed("delegated:chat:read", ["delegated:chat:all"])
 ); // true
 ```
-
-You can get the user associated with the token by inspecting the `result.user` field.
-
-Under the hood, Liquid Node Connector (LNC) uses the API endpoint `/oauth/introspect` by sending the token in `token` field of the request body to get this information. If your microservice is not running on node, you can use this API to authenticate users from your microservice.
