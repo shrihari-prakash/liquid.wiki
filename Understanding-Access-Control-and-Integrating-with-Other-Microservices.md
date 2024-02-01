@@ -66,7 +66,7 @@ Once this file is ready, you can extend the Liquid scopes by providing the path 
 
 ## Connecting to liquid from other microservices
 
-If the microservices that need to use Liquid as an auth service are running on Node.js, you can authenticate your routes by using the [Liquid Node Connector](https://www.npmjs.com/package/liquid-node-connector) package.
+If the microservices that need to use Liquid as an auth service are running on Node.js, you can authenticate your routes by using the [Liquid Node Connector](https://www.npmjs.com/package/liquid-node-authenticator) package.
 
 When you authenticate a user by using `liquidConnector.authenticate(token);`, Liquid returns some important information about the token and the user associated with it.
 
