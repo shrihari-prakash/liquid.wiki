@@ -77,8 +77,11 @@ Under the hood, Liquid Node Authenticator (LNA) utilizes the API endpoint `/oaut
 Each token comes with a `scope` field that contains all authorized scopes for the token. You can choose to disallow an API call if the scope field doesn't include the scope that is required for an API call. This is extremely simple to do in Liquid Node Authenticator. Simply call the `checkTokenScope` method with the token details:
 
 ```js
+import LiquidConnector from "liquid-node-connector";
+
 const tokenDetails = await liquidAuthenticator.authenticate(token);
-const allowed = await liquidConnector.checkTokenScope(
+
+const allowed = await liquidAuthenticator.checkTokenScope(
   "your:scope:name",
   token /* tokenDetails object acqurired in authenticate() function */
 );
