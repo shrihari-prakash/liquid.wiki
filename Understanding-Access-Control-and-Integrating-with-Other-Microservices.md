@@ -105,7 +105,7 @@ if (allowed) {
 If for some reason, you want to do the scope checking by yourself **(NOT RECOMMENDED)**, here's a sample implementation:
 
 ```js
-const response = await fetch(`https://liquid-host/user/scopes`)
+const response = await fetch(`https://liquid-host/user/scopes`);
 const scopes = (await response.json()).data.scopes;
 
 function isScopeAllowed(scope, allowedScopes) {
