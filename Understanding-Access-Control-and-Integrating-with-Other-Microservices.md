@@ -70,34 +70,31 @@ If the microservices that need to use Liquid as an auth service are running on N
 
 When you authenticate a user by using `liquidAuthenticator.authenticate(token);`, Liquid returns some important information about the token and the user associated with it.
 
-You can verify the scope of the token by using the `result.scope` field of the `authenticate` result. You can choose to disallow the API call if the scope field doesn't include what is required for the API call. 
-
-The scope field tells you only the list of scopes that were authorized for the token. It is not an exhaustive list of all sub scopes. It is your responsibility to determine if a user has permissions to the requested scope by iterating to the parent scope if the scope field does not contain the permission you expect.
-
-For instance, a user might have permissions for `delegated:chat:all`, it is up to you to assume in your chat write API that the user also has permissions to `delegated:chat:write`.
-
-Here's a sample implementation in JavaScript to check if a scope is allowed in the list of scopes:
+You can verify the scope of the token by using the `result.scope` field of the `authenticate` result. You can choose to disallow an API call if the scope field doesn't include the scope that is required for the API call. This is extremely simple to do in Liquid Node Authenticator. Simply call the `checkTokenScope` method with the token details.:
 
 ```js
-let scopes = [
-  {
-    "name": "delegated:chat:all",
-    "description": "View and manage your chats.",
-    "parent": "delegated:all"
-  },
-  {
-    "name": "delegated:chat:read",
-    "description": "View your chat history.",
-    "parent": "delegated:chat:all"
-  },
-  {
-    "name": "delegated:chat:write",
-    "description": "Manage your chat history.",
-    "parent": "delegated:chat:all"
-  }
-]
+const tokenDetails = await liquidAuthenticator.authenticate(token);
+const allowed = await liquidConnector.checkTokenScope(
+  "your:scope:name",
+  token /* tokenDetails object acqurired in authenticate() function */
+);
 
-scopes = scopes.reduce((scopes, scope) => Object.assign(scopes, { [scope.name]: scope }), {});
+if (allowed) {
+  // Scope is allowed, continue with action
+} else {
+  // Scope is NOT allowed, send insufficient priviledge error
+}
+
+```
+
+If for some reason, you want to do the scope checking by yourself **(NOT RECOMMENDED)**, here's a sample implementation:
+
+```js
+const response = await fetch(`https://liquid-host/user/scopes`)
+if (!response.ok) {
+    throw new Error(`Failed to fetch scopes. Status: ${response.status}`)
+}
+const scopes = (await response.json()).data.scopes;
 
 function isScopeAllowed(scope, allowedScopes) {
   const scopeObject = scopes[scope];
@@ -116,7 +113,6 @@ function isScopeAllowed(scope, allowedScopes) {
 console.log(
   isScopeAllowed("delegated:chat:read", ["delegated:chat:all"])
 ); // true
-
 ```
 
 You can get the user associated with the token by inspecting the `result.user` field.
