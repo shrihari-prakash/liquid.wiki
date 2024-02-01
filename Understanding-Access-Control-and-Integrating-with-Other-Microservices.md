@@ -68,7 +68,7 @@ Once this file is ready, you can extend the Liquid scopes by providing the path 
 
 If the microservices that need to use Liquid as an auth service are running on Node.js, you can authenticate your routes by using the [Liquid Node Authenticator](https://www.npmjs.com/package/liquid-node-authenticator) package.
 
-When you authenticate a user by using `liquidConnector.authenticate(token);`, Liquid returns some important information about the token and the user associated with it.
+When you authenticate a user by using `liquidAuthenticator.authenticate(token);`, Liquid returns some important information about the token and the user associated with it.
 
 You can verify the scope of the token by using the `result.scope` field of the `authenticate` result. You can choose to disallow the API call if the scope field doesn't include what is required for the API call. 
 
