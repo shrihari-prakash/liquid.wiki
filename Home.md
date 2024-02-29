@@ -46,8 +46,8 @@ In the .env file of your Quickstart, update the option `CORS_ALLOWED_ORIGINS` an
 3. You are now navigated back to your application with the state and code parameters in the URL.
 4. Refer to [this section](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-%E2%80%90-OAuth-2.0#access-token-from-authorization-code) to see how to get an access token from the code in URL to call Liquid APIs.
 
-## Connecting a Backend Application to Use Liquid Quickstart Instance for Authentication
-Refer [this section](https://github.com/shrihari-prakash/liquid/wiki/Understanding-Access-Control-and-Integrating-with-Other-Microservices)
+## Connecting Your Backend Service to Liquid Quickstart Instance
+Refer to [this section](https://github.com/shrihari-prakash/liquid/wiki/Understanding-Access-Control-and-Integrating-with-Other-Microservices) to find out how to authenticate users connecting to your service using Liquid.
 
 > [!IMPORTANT]
 > You should NEVER use the Quickstart for production deployments. For production usage, please read this page further and after the first time setup, refer to the [Production Guide](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready) to make your instance production ready.
