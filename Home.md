@@ -28,6 +28,29 @@ The Quickstart script by default runs in "Demo Mode", which means, an applicatio
 
 To learn how to integrate your application with Liquid, continue reading the [login](#Login) section.
 
+### Connecting Your Frontend Application to Liquid Quickstart Instance
+For Liquid to securely allow your frontend to authenticate, you will need to update your frontend domain in a few places:
+
+#### .env file
+In the .env file of your Quickstart, update the option `CORS_ALLOWED_ORIGINS` and add your frontend origin.
+
+#### Nitrogen Configuration
+1. Login to the [Nitrogen admin panel](http://localhost:2001).
+2. Navigate to the `Applications` tab.
+3. Click the Edit button.
+4. In the redirect URIs section, add your frontend origin.
+5. Press Enter.
+6. Click Save.
+
+#### Test connectivity
+1. Navigate to http://localhost:2000?redirect_uri=https://your-frontend.origin
+2. Enter the login details and click on Login.
+3. You are now navigated back to your application with the state and code parameters in the URL.
+4. Refer to [this section](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-%E2%80%90-OAuth-2.0#access-token-from-authorization-code) to see how to get an access token from the code in URL to call Liquid APIs.
+
+### Connecting a Backend Application to Use Liquid Quickstart Instance for Authentication:
+Refer [this section](https://github.com/shrihari-prakash/liquid/wiki/Understanding-Access-Control-and-Integrating-with-Other-Microservices)
+
 > [!IMPORTANT]
 > You should NEVER use the Quickstart for production deployments. For production usage, please read this page further and after the first time setup, refer to the [Production Guide](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready) to make your instance production ready.
 
