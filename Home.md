@@ -50,7 +50,7 @@ In the .env file of your Quickstart, update the option `CORS_ALLOWED_ORIGINS` an
 Refer to [this section](https://github.com/shrihari-prakash/liquid/wiki/Understanding-Access-Control-and-Integrating-with-Other-Microservices) to find out how to authenticate users connecting to your service using Liquid.
 
 > [!IMPORTANT]
-> You should NEVER use the Quickstart for production deployments. For production usage, please read this page further and after the first time setup, refer to the [Production Guide](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready) to make your instance production ready.
+> **You should NEVER use the Quickstart for production deployments. For production usage, please read this page further and after the first time setup, refer to the [Production Guide](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready) to make your instance production ready.**
 
 # Production Setup
 ## Before you start
