@@ -21,18 +21,18 @@ This is useful if you want to try and evaluate Liquid to see if it fits your nee
 
 The Quickstart script by default runs in "Demo Mode", which means, an application and a user is already created for you so that you can jump straight into evaluating Liquid with zero configuration. The script also comes with the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen) preconfigured. You can manage users and permissions by navigating to http://localhost:2001.
 
-### Demo user
+## Demo user
 **Username:** liquid_demo
 
 **Password:** liquid_demo
 
-### Connecting Your Frontend Application to Liquid Quickstart Instance
+## Connecting Your Frontend Application to Liquid Quickstart Instance
 For Liquid to securely allow your frontend to authenticate, you will need to update your frontend domain in a few places:
 
-#### .env file
+### .env file
 In the .env file of your Quickstart, update the option `CORS_ALLOWED_ORIGINS` and add your frontend origin.
 
-#### Nitrogen Configuration
+### Nitrogen Configuration
 1. Login to the [Nitrogen admin panel](http://localhost:2001).
 2. Navigate to the `Applications` tab.
 3. Click the Edit button.
@@ -40,13 +40,13 @@ In the .env file of your Quickstart, update the option `CORS_ALLOWED_ORIGINS` an
 5. Press Enter.
 6. Click Save.
 
-#### Test connectivity
+### Test connectivity
 1. Navigate to http://localhost:2000?redirect_uri=https://your-frontend.origin
 2. Enter the login details and click on Login.
 3. You are now navigated back to your application with the state and code parameters in the URL.
 4. Refer to [this section](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-%E2%80%90-OAuth-2.0#access-token-from-authorization-code) to see how to get an access token from the code in URL to call Liquid APIs.
 
-### Connecting a Backend Application to Use Liquid Quickstart Instance for Authentication
+## Connecting a Backend Application to Use Liquid Quickstart Instance for Authentication
 Refer [this section](https://github.com/shrihari-prakash/liquid/wiki/Understanding-Access-Control-and-Integrating-with-Other-Microservices)
 
 > [!IMPORTANT]
