@@ -26,8 +26,6 @@ The Quickstart script by default runs in "Demo Mode", which means, an applicatio
 
 **Password:** liquid_demo
 
-To learn how to integrate your application with Liquid, continue reading the [login](#Login) section.
-
 ### Connecting Your Frontend Application to Liquid Quickstart Instance
 For Liquid to securely allow your frontend to authenticate, you will need to update your frontend domain in a few places:
 
