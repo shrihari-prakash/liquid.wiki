@@ -4,7 +4,7 @@ Liquid is a Docker-based open-source authentication server that supercharges you
 
 Think of Liquid like integrating a readymade authentication and user management server with your own codebase. You just boot up Liquid in a docker container with a few configuration files and it is all good to go.
 
-## Quick Start
+# Quick Start
 
 If you're looking for the quickest and most convenient way to run Liquid without installing manually the dependencies for database and cache by yourself, do the following:
 
@@ -52,6 +52,7 @@ Refer [this section](https://github.com/shrihari-prakash/liquid/wiki/Understandi
 > [!IMPORTANT]
 > You should NEVER use the Quickstart for production deployments. For production usage, please read this page further and after the first time setup, refer to the [Production Guide](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready) to make your instance production ready.
 
+# Production Setup
 ## Before you start
 
 There are a few dependencies for Liquid to run as intented.
@@ -211,6 +212,8 @@ This would give you full access to the system.
 1. To authenticate with liquid, redirect to `/login?redirect={{your_target_uri}}&theme={{light | dark}}` from your app (or you could just visit the login URL) and enter your credentials. Note that the value of redirect parameter must be one of the values configured in `redirectUris` of Setup(2).
 2. If the credentials are correct, the application redirects the control to the url specified in `redirect` parameter with the state and authorization code.
 3. In your application logic, you can use this code in exchange for an access and refresh token using the `authorization_code` grant.
+
+## To make Liquid production ready, continue to the [Production Guide](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready)
 
 ## API Documentation
 
