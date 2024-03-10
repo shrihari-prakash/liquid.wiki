@@ -11,7 +11,6 @@ If you're looking for the quickest and most convenient way to run Liquid without
 1. Run 
 ```shell
 curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/main/quickstart/docker-compose.yaml > docker-compose.yaml
-curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/main/quickstart/.env > .env
 curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/main/quickstart/app-config.service.json > app-config.service.json
 curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/main/quickstart/app-config.static.json > app-config.static.json
 ```
