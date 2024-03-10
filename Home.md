@@ -87,36 +87,48 @@ Although there is a [web app](https://liquid-om.netlify.app/) to edit your Liqui
 
 ### Backend
 
-All the available options are listed in [this file](https://github.com/shrihari-prakash/liquid/blob/main/src/service/configuration/options.json).
-
-When you want to configure an option, just copy the `envName` field of the option you are trying to set and add it to your .env file.
-
-Here's a sample `.env` file for the most minimal setup of Liquid:
+Create a .env file to specify the JSON file that contains all your backend configurations:
 
 ```env
-NODE_ENV=development # `production` in production mode.
-COOKIE_SECURE=false # `true` in production with https.
-CORS_ALLOWED_ORIGINS=https://your.frontend.origin # replace with your application’s frontend origin so you can access liquid APIs from your frontend.
-MONGO_DB_CONNECTION_STRING=mongodb://localhost:27017/liquid
-REDIS_PORT=6379
-REDIS_HOST=127.0.0.1
-REDIS_DB=0
-# REDIS_USERNAME=default
-# REDIS_PASSWORD=password
-SYSTEM_APP_NAME=My App
-SYSTEM_STATIC_APP_CONFIG_FILE_PATH=/environment/app-config.json
-CAN_RESET_PASSWORD=false
-USER_ACCOUNT_CREATION_REQUIRE_EMAIL_VERIFICATION=false
-SYSTEM_EMAIL_ADAPTER=print # Change to `sendgrid` in production
+SYSTEM_SERVICE_APP_CONFIG_FILE_PATH=/environment/app-config.service.json
+```
+
+All the available options are listed in [this file](https://github.com/shrihari-prakash/liquid/blob/main/src/service/configuration/options.json).
+
+Create a file named `app-config.service.json`. When you want to configure an option, just copy the `name` field to the JSON file and set the value.
+
+Here's a sample `app-config.service.json` file:
+
+```json
+{
+  "environment": "development",
+  "cookie.secure": true,
+  "cors.allowed-origins": ["http://localhost:2001", "https://your.frontend.origin"],
+  "mongo-db.connection-string": "mongodb://localhost:27017/liquid",
+  "redis.port": 6379,
+  "redis.host": "127.0.0.1",
+  "redis.db": 0,
+  "system.app-name": "Liquid",
+  "system.static.app-config-file-path": "/environment/app-config.json",
+  "privilege.can-reset-password": false,
+  "user.account-creation.require-email-verification": false,
+  "system.email-adapter": "print",
+  "system.rate-limit.light-api-max-limit": 100000000,
+  "system.rate-limit.medium-api-max-limit": 100000000,
+  "system.rate-limit.heavy-api-max-limit": 100000000,
+  "system.rate-limit.extreme-api-max-limit": 100000000,
+  "system.demo-mode": true
+}
+
 ```
 
 ### Frontend
 
 All the available options are listed in [this file](https://github.com/shrihari-prakash/liquid/blob/main/src/public/configuration/options.json).
 
-When you want to configure an option, you would copy the `name` field of the option and set it in app-config.json.
+When you want to configure an option, you would copy the `name` field of the option and set it in app-config.static.json.
 
-Here's a sample `app-config.json` file:
+Here's a sample `app-config.static.json` file:
 
 ```json
 {
