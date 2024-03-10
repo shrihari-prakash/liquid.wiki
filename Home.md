@@ -12,7 +12,8 @@ If you're looking for the quickest and most convenient way to run Liquid without
 ```shell
 curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/main/quickstart/docker-compose.yaml > docker-compose.yaml
 curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/main/quickstart/.env > .env
-curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/main/quickstart/app-config.json > app-config.json
+curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/main/quickstart/app-config.service.json > app-config.service.json
+curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/main/quickstart/app-config.static.json > app-config.static.json
 ```
 2. In the .env file, replace the variable `CORS_ALLOWED_ORIGINS=http://localhost:2001,https://your.frontend.origin` to reflect your application’s frontend origin.
 3. Run `docker-compose up -d`. 
