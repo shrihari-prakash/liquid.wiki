@@ -87,17 +87,11 @@ Although there is a [web app](https://liquid-om.netlify.app/) to edit your Liqui
 
 ### Backend
 
-Create a .env file to specify the JSON file that contains all your backend configurations:
+All the available backend options are listed in [this file](https://github.com/shrihari-prakash/liquid/blob/main/src/service/configuration/options.json).
 
-```env
-SYSTEM_SERVICE_APP_CONFIG_FILE_PATH=/environment/app-config.service.json
-```
+To configure options, create a file named `app-config.service.json`. Now copy the `name` field of the option you want to configure to the JSON file and set the intended value.
 
-All the available options are listed in [this file](https://github.com/shrihari-prakash/liquid/blob/main/src/service/configuration/options.json).
-
-Create a file named `app-config.service.json`. When you want to configure an option, just copy the `name` field to the JSON file and set the value.
-
-Here's a sample `app-config.service.json` file:
+Here's a sample `app-config.service.json` file for a very minimal Liquid setup:
 
 ```json
 {
@@ -167,13 +161,13 @@ Now that we have our configuration files ready, let's boot up liquid with them.
 6. If you are on Windows, run:
 
 ```bash
-docker run -p 2000:2000 -v "%cd%":/environment --env-file .env --name liquid -itd shrihariprakash/liquid:latest
+docker run -p 2000:2000 -v "%cd%":/environment --env "SYSTEM_SERVICE_APP_CONFIG_FILE_PATH=/environment/app-config.service.json" --name liquid -itd shrihariprakash/liquid:latest
 ```
 
 7. If you are on Linux, run
 
 ```bash
-docker run -p 2000:2000 -v "$(pwd)":/environment --env-file .env --name liquid -itd shrihariprakash/liquid:latest
+docker run -p 2000:2000 -v "$(pwd)":/environment --env "SYSTEM_SERVICE_APP_CONFIG_FILE_PATH=/environment/app-config.service.json" --name liquid -itd shrihariprakash/liquid:latest
 ```
 
 8. Alternatively, you can use docker compose for easy restarts:
