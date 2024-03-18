@@ -101,7 +101,7 @@ Here's a sample `app-config.service.json` file for a very minimal Liquid setup:
   "redis.host": "127.0.0.1",
   "redis.db": 0,
   "system.app-name": "Liquid",
-  "system.static.app-config-file-path": "/environment/app-config.json",
+  "system.static.app-config-file-path": "/environment/app-config.static.json",
   "privilege.can-reset-password": false,
   "user.account-creation.require-email-verification": false,
   "system.email-adapter": "print",
