@@ -14,23 +14,13 @@ curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/m
 curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/main/quickstart/app-config.service.json > app-config.service.json
 curl -sSL --insecure https://raw.githubusercontent.com/shrihari-prakash/liquid/main/quickstart/app-config.static.json > app-config.static.json
 ```
-2. In the .env file, replace the variable `CORS_ALLOWED_ORIGINS=http://localhost:2001,https://your.frontend.origin` to reflect your application’s frontend origin.
+2. In the `app-config.service.json` file, add your frontend origin in `cors.allowed-origins` array.
 3. Run `docker-compose up -d`. 
 
 This is useful if you want to try and evaluate Liquid to see if it fits your needs or to locally develop your apps with Liquid.
 
-The Quickstart script by default runs in "Demo Mode", which means, an application and a user is already created for you so that you can jump straight into evaluating Liquid with zero configuration. The script also comes with the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen) preconfigured. You can manage users and permissions by navigating to http://localhost:2001.
-
-## Demo user
-**Username:** liquid_demo
-
-**Password:** liquid_demo
-
 ## Connecting Your Frontend Application to Liquid Quickstart Instance
 For Liquid to securely allow your frontend to authenticate, you will need to update your frontend domain in a few places:
-
-### .env file
-In the .env file of your Quickstart, update the option `CORS_ALLOWED_ORIGINS` and add your frontend origin.
 
 ### Nitrogen Configuration
 1. Login to the [Nitrogen admin panel](http://localhost:2001).
@@ -39,6 +29,13 @@ In the .env file of your Quickstart, update the option `CORS_ALLOWED_ORIGINS` an
 4. In the redirect URIs section, add your frontend origin.
 5. Press Enter.
 6. Click Save.
+
+The Quickstart script by default runs in "Demo Mode", which means, an application and a user is already created for you so that you can jump straight into evaluating Liquid with zero configuration. The script also comes with the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen) preconfigured. You can manage users and permissions by navigating to http://localhost:2001.
+
+## Demo user
+**Username:** liquid_demo
+
+**Password:** liquid_demo
 
 ### Test connectivity
 1. Navigate to http://localhost:2000?redirect_uri=https://your-frontend.origin
