@@ -30,18 +30,18 @@ For Liquid to securely allow your frontend to authenticate, you will need to upd
 5. Press Enter.
 6. Click Save.
 
+### Test connectivity
+1. Navigate to http://localhost:2000?redirect_uri=https://your-frontend.origin
+2. Enter the login details and click on Login.
+3. You are now navigated back to your application with the state and code parameters in the URL.
+4. Refer to [this section](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-%E2%80%90-OAuth-2.0#access-token-from-authorization-code) to see how to get an access token from the code in URL to call Liquid APIs.
+
 The Quickstart script by default runs in "Demo Mode", which means, an application and a user is already created for you so that you can jump straight into evaluating Liquid with zero configuration. The script also comes with the [Nitrogen admin panel](https://github.com/shrihari-prakash/nitrogen) preconfigured. You can manage users and permissions by navigating to http://localhost:2001.
 
 ## Demo user
 **Username:** liquid_demo
 
 **Password:** liquid_demo
-
-### Test connectivity
-1. Navigate to http://localhost:2000?redirect_uri=https://your-frontend.origin
-2. Enter the login details and click on Login.
-3. You are now navigated back to your application with the state and code parameters in the URL.
-4. Refer to [this section](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-%E2%80%90-OAuth-2.0#access-token-from-authorization-code) to see how to get an access token from the code in URL to call Liquid APIs.
 
 ## Connecting Your Backend Service to Liquid Quickstart Instance
 Refer to [this section](https://github.com/shrihari-prakash/liquid/wiki/Understanding-Access-Control-and-Integrating-with-Other-Microservices) to find out how to authenticate users connecting to your service using Liquid.
