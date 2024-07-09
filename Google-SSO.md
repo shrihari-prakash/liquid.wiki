@@ -9,3 +9,6 @@ Once you've acquired your client ID and client secret, configure the following o
 4. Configure `user.account-creation.sso.google.client-secret`.
 
 Now the login and signup pages should have the Google sign-in button.
+
+> [!NOTE]
+> **Invite-Only mode cannot be used when Google SSO is enabled. Invite-Only is automatically turned off when enabling Google SSO.**
