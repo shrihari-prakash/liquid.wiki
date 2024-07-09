@@ -11,6 +11,8 @@ Liquid offers a large variety of fields and attributes that you can use for vari
 8. customLink
 9. pronouns
 10. organization
+11. ssoEnabled
+12. ssoProvider
 
 ## Medium
 1. email
