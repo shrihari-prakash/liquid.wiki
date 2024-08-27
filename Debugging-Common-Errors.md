@@ -10,4 +10,4 @@ When this happens, the following configuration might be wrong:
 1. You set `cookie.secure=false` on a https server.
 2. You set `cookie.secure=true` on an insecure server.
 3. Your reverse proxy (like nginx in front of Liquid) is not forwarding the cookie headers set by Liquid. Read [this section](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready#special-configurations-for-nginx-reverse-proxy) to know how to setup reverse proxies.
-4. `cookie.domain` is setup for the wrong domain / sub domain.
+4. `cookie.domain` was setup for the wrong domain / sub domain.
