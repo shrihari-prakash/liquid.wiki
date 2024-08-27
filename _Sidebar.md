@@ -2,6 +2,7 @@
 * [Making Liquid Production Ready](https://github.com/shrihari-prakash/liquid/wiki/Making-Liquid-Production-Ready)
 * [Understanding Access Control and Integrating with Other Microservices](https://github.com/shrihari-prakash/liquid/wiki/Understanding-Access-Control-and-Integrating-with-Other-Microservices)
 * [User Fields and Attributes](https://github.com/shrihari-prakash/liquid/wiki/User-Fields-and-Attributes)
+* [Debugging Common Errors](https://github.com/shrihari-prakash/liquid/wiki/Debugging-Common-Errors)
 * [Features](https://github.com/shrihari-prakash/liquid/wiki/Features)
     * [Two-Factor Authentication](https://github.com/shrihari-prakash/liquid/wiki/Features#two-factor-authentication)
     * [Invite-Only Mode](https://github.com/shrihari-prakash/liquid/wiki/Features#invite-only-mode)
@@ -12,7 +13,4 @@
     * [API Documentation (OAuth)](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-%E2%80%90-OAuth-2.0)
     * [API Documentation (Delegated)](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-‐-Delegated)
     * [API Documentation (Admin)](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-‐-Admin)
-    * [API Documentation (Client)](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-‐-Client)
-* [Options](https://github.com/shrihari-prakash/liquid/wiki/Options)
-    * [Backend Options](https://github.com/shrihari-prakash/liquid/wiki/Backend-Options)
-    * [Frontend Options](https://github.com/shrihari-prakash/liquid/wiki/Frontend-Options)
+    * [API Documentation (Client)](https://github.com/shrihari-prakash/liquid/wiki/API-Documentation-‐-Client)]
